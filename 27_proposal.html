@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แผนการจัดกิจกรรมและเกมงานเลี้ยงปีใหม่ (27 ท่าน) — New Year Party Proposal</title>
+
+  <!-- Google Fonts: Prompt (Headings) & Sarabun (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1E293B',
+              dark: '#0F172A',
+              light: '#334155',
+            },
+            gold: {
+              DEFAULT: '#D97706',
+              light: '#F59E0B',
+              soft: '#FEF3C7',
+              pale: '#FFFBEB',
+            },
+          },
+          fontFamily: {
+            heading: ['Prompt', 'sans-serif'],
+            body: ['Sarabun', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Typography */
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* Custom subtle festive pattern for cover header */
+    .festive-header-bg {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #273449 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .festive-header-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 20%, rgba(245, 158, 11, 0.18) 0%, transparent 35%),
+        radial-gradient(circle at 88% 80%, rgba(217, 119, 6, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 75% 15%, rgba(254, 243, 199, 0.08) 0%, transparent 25%);
+      pointer-events: none;
+    }
+
+    /* Hide scrollbar for horizontal nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom print checkbox styling */
+    .checklist-box:checked + .checklist-label {
+      text-decoration: line-through;
+      color: #64748B;
+    }
+
+    /* =========================================================================
+       STRICT PRINT / PDF EXPORT STYLES (A4 PORTRAIT EXECUTIVE PROPOSAL)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background-color: #FFFFFF !important;
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Remove drop shadows and soften outer borders for clean paper output */
+      .print-flat {
+        box-shadow: none !important;
+      }
+
+      /* Prevent awkward splits inside cards, tables, and MC script boxes */
+      .avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Intentional clean page breaks for multi-page executive proposal */
+      .page-break-before {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+
+      /* Ensure tables never clip horizontally in print */
+      .print-table-wrap {
+        overflow: visible !important;
+      }
+
+      /* Tighten vertical spacing slightly for A4 density */
+      .print-compact-section {
+        margin-top: 0 !important;
+        margin-bottom: 14px !important;
+      }
+
+      /* Ensure checkbox state stays clean when printing */
+      .checklist-box:checked + .checklist-label {
+        text-decoration: none !important;
+        color: #1E293B !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- =========================================================================
+       STICKY TOP TOOLBAR (NO-PRINT)
+       ========================================================================= -->
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+      <!-- Brand / Quick Anchor Navigation -->
+      <nav aria-label="เมนูนำทางด่วน" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <a href="#overview" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium text-slate-700 hover:bg-slate-100 hover:text-navy transition">
+          ภาพรวม &amp; ตารางเวลา
+        </a>
+        <a href="#game-1" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium text-emerald-700 hover:bg-emerald-50 transition">
+          เกมที่ 1
+        </a>
+        <a href="#game-2" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium text-amber-700 hover:bg-amber-50 transition">
+          เกมที่ 2
+        </a>
+        <a href="#game-3" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium text-indigo-700 hover:bg-indigo-50 transition">
+          เกมที่ 3
+        </a>
+        <a href="#game-4" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium text-purple-700 hover:bg-purple-50 transition">
+          เกมที่ 4
+        </a>
+        <a href="#cheatsheet" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium text-slate-700 hover:bg-slate-100 transition">
+          โพยโจทย์
+        </a>
+        <a href="#checklist" class="shrink-0 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-heading font-medium text-slate-700 hover:bg-slate-100 transition">
+          เช็กลิสต์อุปกรณ์
+        </a>
+      </nav>
+
+      <!-- Export PDF Action + Print Tip -->
+      <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-500 bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200" title="แนะนำให้ติ๊กเปิด Background graphics ในหน้าต่างพิมพ์">
+          <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>ติ๊กเปิด <strong>กราฟิกพื้นหลัง (Background graphics)</strong> เพื่อสีสันสมบูรณ์</span>
+        </div>
+
+        <button
+          id="exportPdfBtn"
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-navy to-slate-800 hover:from-amber-600 hover:to-amber-500 text-white font-heading font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 border border-amber-400/40 cursor-pointer"
+        >
+          <span>🖨️</span>
+          <span>พิมพ์ / Export เป็น PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       MAIN PROPOSAL CONTAINER
+       ========================================================================= -->
+  <main class="print-container max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- =======================================================================
+         SECTION 1: COVER / PROPOSAL HEADER BANNER
+         ======================================================================= -->
+    <section id="overview" class="scroll-mt-20 space-y-6">
+      <div class="festive-header-bg rounded-2xl p-6 sm:p-9 text-white shadow-xl print-flat border border-amber-500/30 avoid-break">
+        <div class="relative z-10">
+          <!-- Top Proposal Badge -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-heading font-medium tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              เอกสารเสนอแผนกิจกรรม • NEW YEAR PARTY PROPOSAL
+            </span>
+            <span class="text-xs text-slate-300 font-heading">
+              ฉบับนำเสนอผู้บริหาร &amp; คู่มือพิธีกรวันงาน
+            </span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <h1 class="text-2xl sm:text-4xl font-heading font-bold tracking-tight text-white leading-snug">
+            แผนการจัดกิจกรรมและเกมงานเลี้ยงปีใหม่
+            <span class="block text-amber-400 text-lg sm:text-2xl font-medium mt-1">
+              (New Year Party Proposal)
+            </span>
+          </h1>
+          <p class="mt-3 text-slate-200 text-sm sm:text-base max-w-3xl leading-relaxed">
+            คู่มือการดำเนินกิจกรรม กติกา บทพูดพิธีกร และระบบการนับคะแนน สำหรับสมาชิก <strong class="text-amber-300">27 ท่าน</strong>
+            คัดสรรเกมที่เน้นความสนุกสนาน ทุกคนมีส่วนร่วม 100% บริหารเวลาได้อย่างกระชับ และใช้อุปกรณ์อย่างประหยัดที่สุด
+          </p>
+
+          <!-- Decorative Gold Divider -->
+          <div class="h-px w-full bg-gradient-to-r from-amber-400/60 via-amber-200/30 to-transparent my-6"></div>
+
+          <!-- 4 Key Highlight Cards (KPIs) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <!-- KPI 1 -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15">
+              <div class="flex items-center gap-2 text-amber-300 text-xs font-heading font-semibold uppercase tracking-wider">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                ผู้เข้าร่วมกิจกรรม
+              </div>
+              <div class="mt-1.5 text-xl font-heading font-bold text-white">27 คน</div>
+              <p class="text-xs text-slate-300 mt-0.5">แบ่ง 3 ทีม ทีมละ 9 คน ลงตัวพอดี ไม่มีเศษ</p>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15">
+              <div class="flex items-center gap-2 text-amber-300 text-xs font-heading font-semibold uppercase tracking-wider">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                </svg>
+                จำนวนกิจกรรม
+              </div>
+              <div class="mt-1.5 text-xl font-heading font-bold text-white">4 เกมคัดพิเศษ</div>
+              <p class="text-xs text-slate-300 mt-0.5">1 เกมละลายพฤติกรรม + 3 เกมหลักแข่งทีม</p>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15">
+              <div class="flex items-center gap-2 text-amber-300 text-xs font-heading font-semibold uppercase tracking-wider">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                ระยะเวลาดำเนินการ
+              </div>
+              <div class="mt-1.5 text-xl font-heading font-bold text-white">1 ชม. หลัก</div>
+              <p class="text-xs text-slate-300 mt-0.5">ช่วงทานอาหาร + กิจกรรมหลัก 60 นาที (ยืดหยุ่นได้)</p>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/15">
+              <div class="flex items-center gap-2 text-amber-300 text-xs font-heading font-semibold uppercase tracking-wider">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                งบประมาณอุปกรณ์
+              </div>
+              <div class="mt-1.5 text-xl font-heading font-bold text-white">ประหยัดมาก</div>
+              <p class="text-xs text-slate-300 mt-0.5">ใช้เพียงกระดาษ ปากกา โพสต์อิท และแก้วน้ำ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           SECTION 2: EXECUTIVE OVERVIEW & RUN-OF-SHOW
+           ===================================================================== -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 print-flat avoid-break">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-navy text-amber-400 flex items-center justify-center font-heading font-bold text-sm shrink-0">
+            01
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-heading font-bold text-navy">ภาพรวม 4 เกมที่คัดเลือก</h2>
+            <p class="text-xs sm:text-sm text-slate-500">สรุปรูปแบบ ระยะเวลา และจุดเด่นของแต่ละกิจกรรมเพื่อให้เห็นภาพรวมอย่างรวดเร็ว</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto print-table-wrap rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-navy text-white font-heading text-xs sm:text-sm">
+                <th class="py-3 px-4 font-semibold w-12 text-center">#</th>
+                <th class="py-3 px-4 font-semibold">ชื่อเกม</th>
+                <th class="py-3 px-4 font-semibold">รูปแบบการเล่น</th>
+                <th class="py-3 px-4 font-semibold">ระยะเวลา</th>
+                <th class="py-3 px-4 font-semibold">จุดเด่น / บทบาทในงาน</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 text-center font-heading font-bold text-emerald-700">1</td>
+                <td class="py-3 px-4 font-semibold text-navy">
+                  <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 mr-1.5"></span>
+                  Who Am I? <span class="text-slate-500 font-normal">(แปะหลังทายชื่อ)</span>
+                </td>
+                <td class="py-3 px-4">เดี่ยวพร้อมกัน 27 คน</td>
+                <td class="py-3 px-4 whitespace-nowrap">15–20 นาที <span class="text-xs text-emerald-700 font-medium block sm:inline">(ช่วงทานอาหารได้)</span></td>
+                <td class="py-3 px-4 text-slate-600">ละลายพฤติกรรม เดินทักทายคุยได้ทั่วงาน</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-slate-50/50">
+                <td class="py-3 px-4 text-center font-heading font-bold text-amber-700">2</td>
+                <td class="py-3 px-4 font-semibold text-navy">
+                  <span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1.5"></span>
+                  Fishbowl <span class="text-slate-500 font-normal">(โถปลา 3 ยก)</span>
+                </td>
+                <td class="py-3 px-4">กลุ่ม 3 ทีม (ทีมละ 9 คน)</td>
+                <td class="py-3 px-4 whitespace-nowrap">25–35 นาที</td>
+                <td class="py-3 px-4 text-slate-600">จุดพีคเรียกเสียงฮาสูงสุดของงาน มุกต่อยอดกันเอง</td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 text-center font-heading font-bold text-indigo-700">3</td>
+                <td class="py-3 px-4 font-semibold text-navy">
+                  <span class="inline-block w-2 h-2 rounded-full bg-indigo-500 mr-1.5"></span>
+                  Just One DIY <span class="text-slate-500 font-normal">(ใบ้คำเดียวห้ามซ้ำ)</span>
+                </td>
+                <td class="py-3 px-4">กลุ่ม 3 ทีม (ทีมละ 9 คน)</td>
+                <td class="py-3 px-4 whitespace-nowrap">15–20 นาที</td>
+                <td class="py-3 px-4 text-slate-600">เล่นพร้อมกันทั้งห้อง ไม่ต้องรอนาน ลุ้นคำใบ้ซ้ำ</td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-slate-50/50">
+                <td class="py-3 px-4 text-center font-heading font-bold text-purple-700">4</td>
+                <td class="py-3 px-4 font-semibold text-navy">
+                  <span class="inline-block w-2 h-2 rounded-full bg-purple-500 mr-1.5"></span>
+                  Ito DIY <span class="text-slate-500 font-normal">(เรียงเลขสื่อใจ)</span>
+                </td>
+                <td class="py-3 px-4">กลุ่ม 3 ทีม (ทีมละ 9 คน)</td>
+                <td class="py-3 px-4 whitespace-nowrap">20–25 นาที</td>
+                <td class="py-3 px-4 text-slate-600">ทีมเวิร์กสุดมันส์ ทุกคนมีส่วนร่วมพูดคุย 100%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Suggested Run-of-Show Box (60 Minutes Main Quota) -->
+      <div class="bg-gradient-to-br from-amber-50 via-white to-slate-50 rounded-2xl shadow-sm border border-amber-200 p-5 sm:p-7 print-flat avoid-break">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-heading font-bold text-sm shrink-0">
+              02
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-heading font-bold text-navy">ตารางรันคิวแนะนำ (Run-of-Show)</h2>
+              <p class="text-xs sm:text-sm text-slate-600">ออกแบบให้ลงตัวกับโควตากิจกรรมหลัก <strong>60 นาที</strong> โดยไม่ตัดทอนความสนุก</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-heading font-semibold">
+            สูตรบริหารเวลาเป๊ะ 1 ชั่วโมง
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Slot 0 -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 bg-white rounded-xl p-3.5 border border-emerald-200">
+            <div class="sm:w-44 shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-heading font-semibold text-xs">
+                ช่วงลงทะเบียน / ทานอาหาร
+              </span>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-1">ใช้เวลา 15–20 นาที (ไม่กินเวลาหลัก)</div>
+            </div>
+            <div class="flex-1">
+              <div class="font-heading font-bold text-navy text-sm">เกมที่ 1: Who Am I? (แปะหลังทายชื่อ)</div>
+              <p class="text-xs sm:text-sm text-slate-600">แปะชื่อปริศนาตั้งแต่ทยอยเข้างาน ให้เดินคุยระหว่างทานอาหารเพื่อละลายพฤติกรรมและมอบรางวัลย่อยเปิดงาน</p>
+            </div>
+          </div>
+
+          <!-- Slot 1 -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 bg-white rounded-xl p-3.5 border border-indigo-200">
+            <div class="sm:w-44 shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-heading font-semibold text-xs">
+                นาทีที่ 00 – 15 (15 นาที)
+              </span>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-1">อุ่นเครื่องบนโต๊ะ</div>
+            </div>
+            <div class="flex-1">
+              <div class="font-heading font-bold text-navy text-sm">เกมที่ 3: Just One DIY (ใบ้คำเดียวห้ามซ้ำ)</div>
+              <p class="text-xs sm:text-sm text-slate-600">แข่งพร้อมกันทั้ง 3 ทีม จำนวน 4–5 รอบ เรียกเสียงหัวเราะได้ทันทีโดยไม่ต้องลุกย้ายที่นั่งเยอะ</p>
+            </div>
+          </div>
+
+          <!-- Slot 2 -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 bg-white rounded-xl p-3.5 border border-purple-200">
+            <div class="sm:w-44 shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 font-heading font-semibold text-xs">
+                นาทีที่ 15 – 35 (20 นาที)
+              </span>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-1">ขยับตัวเรียงแถว 3 มุมห้อง</div>
+            </div>
+            <div class="flex-1">
+              <div class="font-heading font-bold text-navy text-sm">เกมที่ 4: Ito DIY (เรียงเลขสื่อใจ)</div>
+              <p class="text-xs sm:text-sm text-slate-600">แข่งพร้อมกัน 3 ทีม จำนวน 2–3 รอบ ทุกคนได้พูดคุยและถกเถียงกันครบทั้ง 9 คนในทีม</p>
+            </div>
+          </div>
+
+          <!-- Slot 3 -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 bg-white rounded-xl p-3.5 border border-amber-300">
+            <div class="sm:w-44 shrink-0">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-heading font-semibold text-xs">
+                นาทีที่ 35 – 60 (25 นาที)
+              </span>
+              <div class="text-[11px] text-slate-500 mt-0.5 pl-1">ช่วงพีคปิดท้าย &amp; มอบรางวัล</div>
+            </div>
+            <div class="flex-1">
+              <div class="font-heading font-bold text-navy text-sm">เกมที่ 2: Fishbowl (โถปลา 3 ยก) — สูตรกระชับ</div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                ใช้สูตรกระชับเขียน <strong>คนละ 1 คำ (รวม 27 คำ)</strong> จะเล่นจบครบ 3 ยกใน 25 นาทีพอดี พร้อมประกาศแชมป์รวมคะแนนทั้ง 3 เกม
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Note for 1.5 hr extension -->
+        <div class="mt-4 flex items-start gap-2.5 bg-navy/5 rounded-xl p-3 border border-navy/10 text-xs sm:text-sm text-slate-700">
+          <span class="text-amber-600 font-bold shrink-0">💡 หมายเหตุการปรับเวลา:</span>
+          <span>หากงานมีเวลาช่วงกิจกรรมหลักขยายเพิ่มเป็น <strong>1.5 ชั่วโมง (90 นาที)</strong> สามารถปรับเกม Fishbowl เป็นโหมดจัดเต็ม <strong>เขียนคนละ 2 คำ (รวม 54 คำ)</strong> และเล่น Ito DIY ครบ 3 รอบเต็มได้อย่างสบายครับ</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: DETAILED GAME GUIDES (4 GAMES)
+         ======================================================================= -->
+
+    <!-- ==================== GAME 1: WHO AM I? ==================== -->
+    <article id="game-1" class="scroll-mt-20 page-break-before bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-flat">
+      <!-- Game Header Strip -->
+      <div class="bg-gradient-to-r from-emerald-700 to-teal-700 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-heading font-bold text-lg">1</span>
+          <div>
+            <div class="text-xs text-emerald-200 font-heading font-medium uppercase tracking-wider">เกมละลายพฤติกรรม • ICEBREAKER</div>
+            <h2 class="text-xl sm:text-2xl font-heading font-bold">Who Am I? (แปะหลังทายชื่อ)</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-heading font-medium border border-white/20">
+          เล่นเดี่ยวพร้อมกัน 27 คน • 15–20 นาที
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <!-- (A) Meta & Equipment -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-emerald-50/70 rounded-xl p-4 border border-emerald-100 avoid-break">
+          <div>
+            <div class="text-xs font-heading font-semibold text-emerald-800 uppercase">รูปแบบการเล่น</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">เล่นเดี่ยวพร้อมกันทั้ง 27 คน</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-emerald-800 uppercase">ระยะเวลาที่เหมาะสม</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">15–20 นาที (เล่นช่วงทานอาหารได้)</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-emerald-800 uppercase">อุปกรณ์ที่ต้องใช้</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">โพสต์อิท 27 แผ่น (หรือกระดาษ+เทปกาว), ปากกา</div>
+          </div>
+        </div>
+
+        <!-- (B) How to Play -->
+        <div class="avoid-break">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">ก</span>
+            วิธีเล่นแบบเข้าใจง่ายทีละขั้นตอน
+          </h3>
+          <ol class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong>แอบเขียนและแปะหลัง:</strong> แจกโพสต์อิทให้ทุกคนเขียนชื่อ <em>"คนดัง ตัวละคร การ์ตูน หรือสิ่งของที่ทุกคนรู้จัก"</em> 1 ชื่อ แล้วแอบนำไปแปะกลางหลัง (หรือหน้าผาก) ของเพื่อนโดยห้ามเจ้าตัวเห็นเด็ดขาด</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong>เดินถามคำถามปลายปิด:</strong> ทุกคนเดินคุยสอบถามเพื่อนเพื่อทายชื่อบนหลังตัวเอง โดยถามได้เฉพาะคำถามที่ตอบว่า <strong>"ใช่ / ไม่ใช่ / อาจจะ"</strong> เท่านั้น (ตัวอย่าง: <em>"ฉันเป็นผู้ชายใช่ไหม?"</em>, <em>"ฉันเป็นตัวการ์ตูนใช่ไหม?"</em>, <em>"ฉันเป็นคนไทยใช่ไหม?"</em>)</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong>กฎเหล็กสำหรับ 27 คน:</strong> คุยกับเพื่อน 1 คน ถามได้แค่ <strong>1–2 คำถาม</strong> แล้วต้องเดินเปลี่ยนคนคุยทันที ห้ามยืนแช่กับคนเดิม เพื่อให้ทุกคนได้เดินทักทายกันทั่วทั้งงาน</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>เฉลยรับรางวัล:</strong> เมื่อมั่นใจคำตอบแล้ว ให้เดินมากระซิบเฉลยชื่อของตัวเองกับพิธีกร</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- (C) Scoring -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 avoid-break">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold">ข</span>
+            วิธีนับคะแนนและการตัดสิน
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            ตัดสินแบบเดี่ยว หาผู้ชนะ <strong>3–5 คนแรก</strong> ที่เดินมาทายชื่อตัวเองถูกต้องไวที่สุด รับรางวัลย่อยเปิดงาน
+            <span class="inline-block mt-1 text-emerald-800 bg-emerald-100/80 px-2.5 py-0.5 rounded-md text-xs font-medium">
+              ทางเลือกเสริม: มอบเป็นคะแนนโบนัสสะสมเข้าทีมของผู้ชนะ คนละ +1 คะแนน เพื่อเริ่มบิลด์การแข่งขันทีมตั้งแต่ต้นงาน
+            </span>
+          </p>
+        </div>
+
+        <!-- (D) MC Script -->
+        <div class="bg-amber-50/70 rounded-xl p-4 sm:p-5 border border-amber-200 avoid-break">
+          <h3 class="font-heading font-bold text-amber-900 text-base flex items-center gap-2 mb-3">
+            <span>🎙️</span> บทพูดพิธีกร (MC Script) — เกมที่ 1
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="bg-white rounded-lg p-3 border-l-4 border-emerald-600 shadow-xs">
+              <div class="text-xs font-heading font-bold text-emerald-700 mb-1">ช่วงเปิดเกม / อธิบายกติกา</div>
+              <p class="text-slate-700 italic">"สวัสดีปีใหม่ทุกท่านครับ! ก่อนเข้าช่วงเกมหลัก ระหว่างทานอาหารเรามีเกมอุ่นเครื่องสนุกๆ ชื่อว่า 'Who Am I? แปะหลังทายชื่อ' ครับ ตอนนี้ทุกคนมีชื่อปริศนาแปะอยู่ที่หลังแล้ว กติกาง่ายมากครับ เดินคุยกับเพื่อนแล้วถามคำถามที่ตอบได้แค่ 'ใช่' หรือ 'ไม่ใช่' ห้ามถามตรงๆ และคุย 1 คนถามได้ไม่เกิน 2 ข้อแล้วเปลี่ยนคนคุยนะครับ!"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-amber-500 shadow-xs">
+              <div class="text-xs font-heading font-bold text-amber-700 mb-1">ช่วงบิลด์ระหว่างเล่น</div>
+              <p class="text-slate-700 italic">"ตอนนี้มีคนเริ่มเดินวนถามกันแล้วนะครับ ใครมั่นใจว่าตัวเองคือใคร เดินมากระซิบเฉลยที่ผมได้เลย เรามีรางวัลให้ 3 คนแรกที่ทายถูกครับ!"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-navy shadow-xs">
+              <div class="text-xs font-heading font-bold text-navy mb-1">ช่วงปิดเกม / เฉลย</div>
+              <p class="text-slate-700 italic">"ครบ 3 ท่านแรกแล้วครับ! ขอเสียงปรบมือให้ผู้ชนะด้วยครับ ส่วนใครที่ยังไม่รู้ว่าตัวเองคือใคร หันหลังให้เพื่อนแกะมาดูได้เลยครับ จะได้รู้ว่าเพื่อนแกงเราขนาดไหน!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== GAME 2: FISHBOWL ==================== -->
+    <article id="game-2" class="scroll-mt-20 page-break-before bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-flat">
+      <!-- Game Header Strip -->
+      <div class="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-heading font-bold text-lg">2</span>
+          <div>
+            <div class="text-xs text-amber-100 font-heading font-medium uppercase tracking-wider">เกมไฮไลต์เรียกเสียงฮา • MAIN EVENT</div>
+            <h2 class="text-xl sm:text-2xl font-heading font-bold">Fishbowl / Salad Bowl (โถปลา 3 ยก)</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-heading font-medium border border-white/20">
+          3 ทีม (ทีมละ 9 คน) • 25–35 นาที
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <!-- (A) Meta & Equipment -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-amber-50/70 rounded-xl p-4 border border-amber-200/80 avoid-break">
+          <div>
+            <div class="text-xs font-heading font-semibold text-amber-900 uppercase">รูปแบบการเล่น</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">แข่งกลุ่ม 3 ทีม (ทีม A, B, C ทีมละ 9 คน)</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-amber-900 uppercase">ระยะเวลาที่เหมาะสม</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">25 นาที (27 คำ) หรือ 35 นาที (54 คำ)</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-amber-900 uppercase">อุปกรณ์ที่ต้องใช้</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">กระดาษฉีก 27–54 ใบ, ปากกา, ชามกลาง 1 ใบ, แก้วเปล่า 3 ใบ (A, B, C), มือถือจับเวลา</div>
+          </div>
+        </div>
+
+        <!-- (B) How to Play & Queue -->
+        <div class="space-y-4">
+          <div class="avoid-break">
+            <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2 mb-2.5">
+              <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold">ก</span>
+              การเตรียมคำศัพท์ &amp; การเรียงคิวเล่น
+            </h3>
+            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+              <li><strong>เตรียมคำ:</strong> แจกกระดาษคนละ <strong>1 ใบ (27 คำ — โหมดกระชับ 25 นาที)</strong> หรือ <strong>2 ใบ (54 คำ — โหมดจัดเต็ม 35 นาที)</strong> ให้ทุกคนเขียนคำนาม ชื่อคนดัง หนัง หรือมุกในที่ทำงาน แล้วพับใส่ชามกลางรวมกัน</li>
+              <li><strong>การเรียงคิว:</strong> ผลัดกันเล่นทีละทีม <strong>A → B → C</strong> ตาละ <strong>45 วินาที</strong> โดยสลับคนใบ้ในทีมไม่ซ้ำกัน (คนที่ 1 ถึง 9) ทายถูกหย่อนกระดาษลงแก้วทีมตัวเองแล้วหยิบใบใหม่ทันที (อนุญาตให้ <strong>ขอข้ามได้ตาละ 1 ครั้ง</strong>) เล่นวนจนกระดาษหมดชามจึงจบรอบ จากนั้นจดคะแนนแล้วเทกระดาษชุดเดิมทั้งหมดกลับลงชามเพื่อเริ่มยกถัดไป</li>
+            </ul>
+          </div>
+
+          <!-- 3 Rounds Visual Cards with Examples -->
+          <div class="avoid-break">
+            <div class="text-sm font-heading font-bold text-navy mb-2.5">
+              3 ยกความฮา (ใช้คำชุดเดิมวนเล่นซ้ำ — ตัวอย่างคำในชาม: <span class="text-amber-700">"พี่ตูน บอดี้สแลม"</span> และ <span class="text-amber-700">"จิ้งจก"</span>)
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5">
+                <div class="inline-block px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-heading font-bold mb-1.5">ยกที่ 1: อธิบายเต็มที่</div>
+                <p class="text-xs sm:text-sm text-slate-700">พูดอธิบายยังไงก็ได้ ห้ามพูดคำในกระดาษ ห้ามสะกด ห้ามแปลภาษา</p>
+                <div class="mt-2 pt-2 border-t border-amber-200/70 text-xs text-amber-900">
+                  <strong>ตัวอย่าง:</strong> "นักร้องร็อกที่วิ่งเบตง-แม่สาย!" / "สัตว์เกาะกำแพง ร้องจุ๊ๆ หางขาดได้!"
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-orange-200 bg-orange-50/40 p-3.5">
+                <div class="inline-block px-2 py-0.5 rounded bg-orange-600 text-white text-xs font-heading font-bold mb-1.5">ยกที่ 2: ใบ้คำเดียว</div>
+                <p class="text-xs sm:text-sm text-slate-700">พูดได้แค่ <strong>"1 คำ"</strong> เท่านั้น ห้ามทำท่าทาง ต้องอาศัยความจำจากยกแรก</p>
+                <div class="mt-2 pt-2 border-t border-orange-200/70 text-xs text-orange-900">
+                  <strong>ตัวอย่าง:</strong> พูดแค่ <strong>"วิ่ง!"</strong> (พี่ตูน) / พูดแค่ <strong>"จุ๊ๆ!"</strong> หรือ <strong>"หางขาด!"</strong> (จิ้งจก)
+                </div>
+              </div>
+
+              <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-3.5">
+                <div class="inline-block px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-heading font-bold mb-1.5">ยกที่ 3: ท่าทางล้วน</div>
+                <p class="text-xs sm:text-sm text-slate-700">ห้ามออกเสียงแม้แต่แอะเดียว ใช้ภาษากายและท่าทางใบ้ล้วนๆ</p>
+                <div class="mt-2 pt-2 border-t border-rose-200/70 text-xs text-rose-900">
+                  <strong>ตัวอย่าง:</strong> ทำท่าวิ่งแล้วจับไมค์ร้องเพลง / ทำท่าตัวแนบกำแพงกระดิกก้นหางขาด
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mid-turn empty bowl rule -->
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs sm:text-sm text-slate-700 avoid-break">
+            <strong class="text-navy font-heading">กรณีกระดาษหมดชาม "กลางคัน" ก่อนครบ 45 วินาที (เลือกใช้ 1 แบบ):</strong>
+            <div class="mt-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="bg-white p-2.5 rounded-lg border border-slate-200">
+                <span class="font-semibold text-navy">แบบที่ 1 (ทบเวลา):</span> หยุดเวลาที่เหลือค้างไว้ เทกระดาษใหม่ แล้วให้คนเดิมเล่นต่อในยกถัดไปจนหมดเวลา
+              </div>
+              <div class="bg-amber-50 p-2.5 rounded-lg border border-amber-300">
+                <span class="font-semibold text-amber-900">แบบที่ 2 (แนะนำสำหรับงานปาร์ตี้):</span> ตัดจบรอบทันที นับคะแนน เทกระดาษใหม่ แล้วให้ทีมถัดไปเปิดยกใหม่ คุมเกมง่ายและไม่งง
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- (C) Scoring & Example Table -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 avoid-break">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold">ข</span>
+            วิธีนับคะแนนและการตัดสิน (พร้อมตัวอย่างตารางคะแนน)
+          </h3>
+          <p class="text-sm text-slate-700 mb-3">
+            <strong>ทายถูก 1 ใบ = 1 คะแนน</strong> หย่อนกระดาษลงแก้วของทีมตัวเอง (A, B, C) เมื่อจบแต่ละยก นับจำนวนกระดาษในแก้ว จดลงตาราง แล้วเทรวมกลับลงชามกลาง รวมคะแนนทั้ง 3 ยก ทีมที่ได้มากที่สุดชนะ
+          </p>
+          <div class="overflow-x-auto print-table-wrap rounded-lg border border-slate-300 bg-white">
+            <table class="w-full text-center text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-navy text-white font-heading">
+                  <th class="py-2 px-3 text-left">ตัวอย่างตารางบันทึกคะแนน (กรณี 54 คำ)</th>
+                  <th class="py-2 px-3">ทีม A</th>
+                  <th class="py-2 px-3">ทีม B</th>
+                  <th class="py-2 px-3">ทีม C</th>
+                  <th class="py-2 px-3 bg-slate-700">รวมเช็กยอด</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2 px-3 text-left font-medium">ยกที่ 1: อธิบายเต็มที่</td>
+                  <td class="py-2 px-3">18</td>
+                  <td class="py-2 px-3">20</td>
+                  <td class="py-2 px-3">16</td>
+                  <td class="py-2 px-3 text-slate-500">54</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-left font-medium">ยกที่ 2: ใบ้คำเดียว</td>
+                  <td class="py-2 px-3">17</td>
+                  <td class="py-2 px-3">15</td>
+                  <td class="py-2 px-3">22</td>
+                  <td class="py-2 px-3 text-slate-500">54</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-left font-medium">ยกที่ 3: ท่าทางล้วน</td>
+                  <td class="py-2 px-3">21</td>
+                  <td class="py-2 px-3">16</td>
+                  <td class="py-2 px-3">17</td>
+                  <td class="py-2 px-3 text-slate-500">54</td>
+                </tr>
+                <tr class="bg-amber-50 font-heading font-bold text-navy">
+                  <td class="py-2 px-3 text-left">คะแนนรวม 3 ยก</td>
+                  <td class="py-2 px-3 text-amber-700">56 (ชนะ!)</td>
+                  <td class="py-2 px-3">51</td>
+                  <td class="py-2 px-3">55</td>
+                  <td class="py-2 px-3">162</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- (D) MC Script -->
+        <div class="bg-amber-50/70 rounded-xl p-4 sm:p-5 border border-amber-200 avoid-break">
+          <h3 class="font-heading font-bold text-amber-900 text-base flex items-center gap-2 mb-3">
+            <span>🎙️</span> บทพูดพิธีกร (MC Script) — เกมที่ 2
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="bg-white rounded-lg p-3 border-l-4 border-amber-600">
+              <div class="text-xs font-heading font-bold text-amber-800 mb-1">ช่วงเปิดเกม / อธิบายกติกา</div>
+              <p class="text-slate-700 italic">"เข้าสู่เกมไฮไลต์ของงานวันนี้ครับ 'Fishbowl โถปลา 3 ยก'! ตอนนี้คำที่ทุกคนแอบเขียนอยู่ในชามนี้หมดแล้ว กติกาคือเราจะใช้คำชุดเดิมนี้เล่นวนกัน 3 ยกครับ ผลัดกันทีมละ 45 วินาที ยกแรกอธิบายเต็มที่ห้ามพูดคำนั้น ใครทายถูกหย่อนใส่แก้วทีมตัวเอง ยกสองจะเหลือแค่ 1 คำ และยกสามคือท่าทางล้วนๆ ดังนั้นตอนทีมอื่นเล่น อย่ามัวแต่ขำ ให้ช่วยกันจำคำด้วยนะครับ!"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-orange-500">
+              <div class="text-xs font-heading font-bold text-orange-700 mb-1">ช่วงเปลี่ยนยก / บิลด์ความมันส์</div>
+              <p class="text-slate-700 italic">"จบยกที่ 1 ไปแล้วครับ คะแนนสูสีมาก! ตอนนี้เราเทคำชุดเดิมทั้งหมดลงชามใหม่ เข้าสู่ยกที่ 2 'ใบ้ได้แค่ 1 คำเท่านั้น' ห้ามทำท่า ห้ามพูดเกิน 1 คำ เผลอพูดเกินถือว่าฟาวล์ข้ามใบนั้นเลยนะครับ พร้อมแล้ว ทีมต่อไปเชิญครับ!"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-navy">
+              <div class="text-xs font-heading font-bold text-navy mb-1">ช่วงปิดเกม / สรุปผล</div>
+              <p class="text-slate-700 italic">"หมดเวลาของยกที่ 3 แล้วครับ! เมื่อกี้ท่าจิ้งจกกับท่าวิ่งนี่เอาไปเลยสิบคะแนนเต็ม มาดูคะแนนรวมทั้ง 3 ยกกันครับว่าทีมไหนจะคว้าแชมป์โถปลาไปครอง!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== GAME 3: JUST ONE DIY ==================== -->
+    <article id="game-3" class="scroll-mt-20 page-break-before bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-flat">
+      <!-- Game Header Strip -->
+      <div class="bg-gradient-to-r from-indigo-700 to-blue-700 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-heading font-bold text-lg">3</span>
+          <div>
+            <div class="text-xs text-indigo-200 font-heading font-medium uppercase tracking-wider">เกมแข่งพร้อมกันทั้งห้อง • FAST-PACED PARTY</div>
+            <h2 class="text-xl sm:text-2xl font-heading font-bold">Just One DIY (ใบ้คำเดียวห้ามซ้ำ)</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-heading font-medium border border-white/20">
+          3 ทีมพร้อมกัน • 15–20 นาที (5 รอบ)
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <!-- (A) Meta & Equipment -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-indigo-50/70 rounded-xl p-4 border border-indigo-100 avoid-break">
+          <div>
+            <div class="text-xs font-heading font-semibold text-indigo-800 uppercase">รูปแบบการเล่น</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">แข่งพร้อมกัน 3 ทีม (ทีมละ 9 คน)</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-indigo-800 uppercase">ระยะเวลาที่เหมาะสม</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">15–20 นาที (เล่น 5 รอบ รอบละ ~3 นาที)</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-indigo-800 uppercase">อุปกรณ์ที่ต้องใช้</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">กระดาษ A4 พับครึ่ง + ปากกาเมจิกหัวใหญ่ (ให้เพื่อน 8 คน/ทีม), ป้ายคำปริศนาสำหรับพิธีกร</div>
+          </div>
+        </div>
+
+        <!-- (B) How to Play -->
+        <div class="avoid-break">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold">ก</span>
+            วิธีเล่นแบบเข้าใจง่ายทีละขั้นตอน (เล่นพร้อมกัน 3 ทีม)
+          </h3>
+          <ol class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong>ส่งคนทายยืนหันหลัง:</strong> เล่นพร้อมกันทั้ง 3 ทีม แต่ละทีมส่ง <strong>"คนทาย" 1 คน</strong> ออกมายืนหันหลังหน้าห้อง (ห้ามแอบมองจอหรือป้ายคำของพิธีกร)</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong>เปิดคำปริศนา:</strong> พิธีกรชูคำปริศนาให้เพื่อนอีก 8 คนในแต่ละทีมดูพร้อมกัน (ตัวอย่างคำปริศนา: <strong class="text-indigo-700">"หมูกระทะ"</strong>)</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong>แอบเขียนคำใบ้คนละ 1 คำ:</strong> เพื่อนทั้ง 8 คนแอบเขียนคำใบ้ลงกระดาษคนละ <strong>"1 คำเท่านั้น"</strong> ห้ามปรึกษากัน และห้ามใช้รากศัพท์เดียวกับโจทย์ (เช่น ห้ามเขียน "หมู" หรือ "กระทะ")</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>ช่วงพีคตัดคำซ้ำ:</strong> ก่อนคนทายหันกลับมา ให้เพื่อน 8 คนในทีมหงายกระดาษเทียบกันเอง <strong>คำไหนเขียนซ้ำกันหรือความหมายเดียวกัน</strong> (เช่น "ปิ้ง" กับ "ย่าง" หรือ "บุฟเฟ่ต์" ที่เขียนซ้ำ 4 คน) <strong>ต้องคว่ำทิ้งทั้งหมด!</strong></span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">5</span>
+              <span><strong>ทายคำจากคำใบ้ที่เหลือรอด:</strong> ให้คนทายหันมาดูคำใบ้ที่รอดชีวิต (ซึ่งมักเหลือแค่ 1–2 คำประหลาดๆ ที่คนคิดไม่ซ้ำเพื่อน เช่น <em>"หัวเหม็น"</em>) แล้วทายได้ <strong>1 ครั้ง</strong> จบรอบเปลี่ยนคนทายคนใหม่</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- (C) Scoring -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 avoid-break">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold">ข</span>
+            วิธีนับคะแนนและการตัดสิน
+          </h3>
+          <div class="flex flex-wrap gap-3 text-sm text-slate-700">
+            <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold">ตอบถูก = +1 คะแนน / รอบ</span>
+            <span class="px-3 py-1 rounded-lg bg-slate-200 text-slate-700 font-semibold">ตอบผิด / คำใบ้โดนตัดเกลี้ยง = 0 คะแนน</span>
+          </div>
+          <p class="text-sm text-slate-700 mt-2">
+            แข่งกันทั้งหมด <strong>5 รอบ</strong> (คะแนนเต็ม 5 คะแนน) ทีมที่มีคะแนนสะสมสูงสุดชนะ หากคะแนนเท่ากันให้เปิดคำสำรองเล่นรอบ <strong>Tie-break</strong> ตัดสินทันที
+          </p>
+        </div>
+
+        <!-- (D) MC Script -->
+        <div class="bg-amber-50/70 rounded-xl p-4 sm:p-5 border border-amber-200 avoid-break">
+          <h3 class="font-heading font-bold text-amber-900 text-base flex items-center gap-2 mb-3">
+            <span>🎙️</span> บทพูดพิธีกร (MC Script) — เกมที่ 3
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="bg-white rounded-lg p-3 border-l-4 border-indigo-600">
+              <div class="text-xs font-heading font-bold text-indigo-700 mb-1">ช่วงเปิดเกม / อธิบายกติกา</div>
+              <p class="text-slate-700 italic">"เกมต่อมาเล่นพร้อมกันทั้ง 3 ทีมเลยครับ ชื่อเกม 'Just One ใบ้คำเดียวห้ามซ้ำ' ขอตัวแทนทีมละ 1 คนออกมายืนหันหลังให้ผมครับ! เพื่อนอีก 8 คนที่เหลือเดี๋ยวดูคำจากผมแล้วแอบเขียนคำใบ้คนละ 1 คำ ห้ามคุยกันนะครับ ความโหดคือถ้าใจตรงกันเขียนคำซ้ำกัน เราจะตัดทิ้งหมดเลย! ระวังอย่าคิดเหมือนกันจนเพื่อนไม่เหลือคำใบ้นะครับ"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-amber-500">
+              <div class="text-xs font-heading font-bold text-amber-700 mb-1">ช่วงตัดคำซ้ำ / บิลด์เสียงฮา</div>
+              <p class="text-slate-700 italic">"หมดเวลาเขียนครับ วางปากกา! ตอนนี้เพื่อน 8 คนหันกระดาษคุยกันเองในทีมเลยครับ คำไหนซ้ำกันคว่ำทิ้งให้หมด! โอ้โห ทีม A ตัดทิ้งไป 6 ใบแล้วครับ เหลือคำใบ้แค่ 2 คำ... คนทายหันกลับมาได้ครับ!"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-navy">
+              <div class="text-xs font-heading font-bold text-navy mb-1">ช่วงปิดเกม / สรุปคะแนน</div>
+              <p class="text-slate-700 italic">"ครบ 5 รอบแล้วครับ เกมนี้พิสูจน์เลยว่าทีมไหนใจตรงกันเกินไปจนพัง ทีมไหนรู้ใจกันจริง มาสรุปคะแนนกันครับ!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== GAME 4: ITO DIY ==================== -->
+    <article id="game-4" class="scroll-mt-20 page-break-before bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-flat">
+      <!-- Game Header Strip -->
+      <div class="bg-gradient-to-r from-purple-700 to-fuchsia-700 text-white px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-heading font-bold text-lg">4</span>
+          <div>
+            <div class="text-xs text-purple-200 font-heading font-medium uppercase tracking-wider">เกมทีมเวิร์ก 100% • TEAM COMMUNICATION</div>
+            <h2 class="text-xl sm:text-2xl font-heading font-bold">Ito DIY (เรียงเลขสื่อใจ)</h2>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-heading font-medium border border-white/20">
+          3 ทีมพร้อมกัน • 20–25 นาที (3 รอบ)
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-7 space-y-5">
+        <!-- (A) Meta & Equipment -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-purple-50/70 rounded-xl p-4 border border-purple-100 avoid-break">
+          <div>
+            <div class="text-xs font-heading font-semibold text-purple-900 uppercase">รูปแบบการเล่น</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">แข่งพร้อมกัน 3 ทีม แยกคุย 3 มุมห้อง (ทีมละ 9 คน)</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-purple-900 uppercase">ระยะเวลาที่เหมาะสม</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">20–25 นาที (3 รอบ รอบละ ~7–8 นาที)</div>
+          </div>
+          <div>
+            <div class="text-xs font-heading font-semibold text-purple-900 uppercase">อุปกรณ์ที่ต้องใช้</div>
+            <div class="text-sm font-medium text-slate-800 mt-0.5">กระดาษเลข 1–100 แบ่งใส่ซองไว้ล่วงหน้า 9 ซอง (ซองละ 9 ใบ สำหรับ 3 ทีม × 3 รอบ)</div>
+          </div>
+        </div>
+
+        <!-- (B) How to Play -->
+        <div class="avoid-break">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2 mb-3">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center text-xs font-bold">ก</span>
+            วิธีเล่นแบบเข้าใจง่ายทีละขั้นตอน (เล่นพร้อมกัน 3 มุมห้อง)
+          </h3>
+          <ol class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong>แจกเลขลับพร้อมกัน:</strong> ส่งซองรอบที่ 1 ให้หัวหน้าทีม A, B, C แจกเลขลับ (1–100) คนละ 1 ใบ <strong>ห้ามบอกตัวเลข และห้ามใบ้เป็นสัดส่วน</strong> (เช่น ห้ามพูดว่า "เกินครึ่ง" หรือ "เลขสองหลักต้นๆ")</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong>ประกาศโจทย์เดียวทั้งห้อง:</strong> พิธีกรอ่านโจทย์ 1 หัวข้อ พร้อมย้ำความหมายของเลข <strong>1 (น้อยสุด)</strong> ถึง <strong>100 (มากสุด)</strong> เช่น <em>"ความน่ากลัวของสัตว์"</em></span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong>คุยสื่อใจ &amp; ยืนเรียงแถว (3 นาที):</strong> ทั้ง 3 ทีมแยกกันคุยในมุมห้อง ทุกคนพูดคำตัวอย่างที่สื่อถึงความแรงของเลขในมือ เช่น เลข <strong>8</strong> พูด <em>"ลูกแมว"</em>, เลข <strong>78</strong> พูด <em>"แมลงสาบบินได้"</em>, เลข <strong>94</strong> พูด <em>"ฉลามขาว"</em> แล้วช่วยกันลุกยืนเรียงแถวหน้ากระดานจาก <strong>ซ้าย (น้อยสุด) → ขวา (มากสุด)</strong></span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-purple-600 text-white text-xs font-heading font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>ล็อกแถว &amp; เฉลยทีละทีม:</strong> หมดเวลาห้ามขยับ! พิธีกรเดินเฉลยทีละทีม (A → B → C) โดยถามคำใบ้ออกไมค์ก่อนแล้วค่อยให้หงายเลขทีละคนจากซ้ายไปขวา เพื่อให้ทั้งห้องมุงดูและฮาไปด้วยกัน</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- (C) Scoring -->
+        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 avoid-break space-y-3">
+          <h3 class="font-heading font-bold text-navy text-base flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-bold">ข</span>
+            วิธีนับคะแนน (แบบเทียบคนข้างหน้าทีละคู่ — แฟร์และนับง่ายที่สุด)
+          </h3>
+          <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            <li>สมาชิก 9 คน จะมี <strong>8 รอยต่อ = เต็ม 8 แต้มต่อรอบ</strong></li>
+            <li>เปิดเลขจากซ้ายไปขวา: หากเลขของคนถัดไป <strong>"มากกว่า"</strong> คนที่ยืนข้างหน้าติดกัน = <strong>รอด (+1 แต้ม)</strong> / หาก <strong>"น้อยกว่า"</strong> = <strong>พัง (0 แต้ม)</strong> แล้วใช้เลขของคนนั้นเป็นตัวตั้งให้คนถัดไปเทียบต่อได้เลย</li>
+            <li><strong>โบนัสพิเศษ:</strong> หากทีมไหนเรียงถูกครบเป๊ะทั้ง 9 คน (8/8) รับโบนัสเพิ่ม <strong>+2 แต้ม</strong> (รวมเป็น 10 แต้มเต็ม)</li>
+            <li><strong>กติกา 3 รอบ:</strong> รอบที่ 1 อุ่นเครื่อง → รอบที่ 2 สายฮา → <strong>รอบที่ 3 สุดปั่น (คูณคะแนน ×2 เพื่อลุ้นพลิกเกม!)</strong></li>
+          </ul>
+
+          <!-- Visual Scoring Example -->
+          <div class="bg-white rounded-xl p-3.5 border border-purple-200">
+            <div class="text-xs font-heading font-bold text-purple-900 mb-2">ตัวอย่างการนับแต้มสด (จำลอง 5 คน = 4 รอยต่อ):</div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm font-heading">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 font-bold text-navy">10</span>
+              <span class="text-emerald-600 font-bold">→ (+1)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 font-bold text-emerald-800">90</span>
+              <span class="text-rose-600 font-bold">→ (0 พังจุดนี้)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 font-bold text-rose-800">25</span>
+              <span class="text-emerald-600 font-bold">→ (+1)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 font-bold text-emerald-800">40</span>
+              <span class="text-emerald-600 font-bold">→ (+1)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-300 font-bold text-emerald-800">85</span>
+              <span class="ml-auto px-2.5 py-1 rounded-lg bg-purple-600 text-white font-bold">รวม 3 แต้ม</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- (D) MC Script -->
+        <div class="bg-amber-50/70 rounded-xl p-4 sm:p-5 border border-amber-200 avoid-break">
+          <h3 class="font-heading font-bold text-amber-900 text-base flex items-center gap-2 mb-3">
+            <span>🎙️</span> บทพูดพิธีกร (MC Script) — เกมที่ 4
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="bg-white rounded-lg p-3 border-l-4 border-purple-600">
+              <div class="text-xs font-heading font-bold text-purple-800 mb-1">ช่วงเปิดเกม / อธิบายกติกา</div>
+              <p class="text-slate-700 italic">"มาถึงเกมวัดใจทีมเวิร์กครับ 'Ito เรียงเลขสื่อใจ'! ตอนนี้ทุกคนได้รับเลขลับ 1 ถึง 100 ไปแล้ว ห้ามบอกเลขใครเด็ดขาดนะครับ เดี๋ยวผมจะให้โจทย์ 1 ข้อ ให้แต่ละทีมมีเวลา 3 นาทีในการคุยกันด้วยคำใบ้ แล้วมายืนเรียงแถวจากเลขน้อยสุดทางซ้าย ไปมากสุดทางขวา... โจทย์รอบที่ 1 คือ 'ความน่ากลัวของสัตว์' เลข 1 คือมุ้งมิ้งน่ารัก เลข 100 คือสยองขวัญวิ่งป่าราบ จับเวลา 3 นาที เริ่มครับ!"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-amber-500">
+              <div class="text-xs font-heading font-bold text-amber-700 mb-1">ช่วงเฉลย / บิลด์เสียงฮาทั้งห้อง</div>
+              <p class="text-slate-700 italic">"หมดเวลา! มือไขว้หลังห้ามสลับที่แล้วครับ! ทีม B กับ C หันมามุงดูทีม A ก่อนนะครับ... มาที่คนซ้ายสุดครับ เมื่อกี้คุณใบ้คำว่าอะไรครับ? ('ลูกแมว') เปิดเลขครับ... เลข 8! คนต่อไปใบ้ว่าอะไรครับ? ('แมลงสาบบินได้') โอ้โห มาดูกันว่าจะรอดหรือจะพาทีมพัง... เปิดเลขครับ!!"</p>
+            </div>
+            <div class="bg-white rounded-lg p-3 border-l-4 border-navy">
+              <div class="text-xs font-heading font-bold text-navy mb-1">ช่วงปิดเกม / สรุปคะแนน</div>
+              <p class="text-slate-700 italic">"ครบทั้ง 3 รอบแล้วครับ เกมนี้ทำให้เรารู้เลยว่ามาตรฐานความกลัวของแต่ละคนไม่เท่ากันจริงๆ ขอสรุปคะแนนรวมของเกม Ito ครับ!"</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- =======================================================================
+         SECTION 4: READY-TO-USE MC CHEAT SHEET
+         ======================================================================= -->
+    <section id="cheatsheet" class="scroll-mt-20 page-break-before space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-navy text-amber-400 flex items-center justify-center font-heading font-bold text-base shrink-0">
+          04
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-heading font-bold text-navy">โพยโจทย์และคำศัพท์พร้อมใช้งานวันงาน (MC Cheat Sheet)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">สามารถถือแผ่นนี้ขึ้นเวทีเพื่ออ่านออกไมค์หรือชูป้ายได้ทันที</p>
+        </div>
+      </div>
+
+      <!-- Section A: 10 Ito DIY Prompts -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 print-flat avoid-break">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-heading font-bold text-lg text-purple-900 flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-purple-600 inline-block"></span>
+            ชุดที่ 1: 10 โจทย์สุดฮาสำหรับเกม Ito DIY
+          </h3>
+          <span class="text-xs text-slate-500 font-heading">เลือกใช้หมวดละ 1 ข้อ (รวม 3 รอบ) ที่เหลือเป็นโจทย์สำรอง</span>
+        </div>
+
+        <div class="overflow-x-auto print-table-wrap rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-purple-800 text-white font-heading">
+                <th class="py-2.5 px-3 text-center w-10">#</th>
+                <th class="py-2.5 px-3 w-24">ระดับ</th>
+                <th class="py-2.5 px-3">หัวข้อโจทย์ (อ่านออกไมค์)</th>
+                <th class="py-2.5 px-3">เลข 1 (น้อยสุด)</th>
+                <th class="py-2.5 px-3">เลข 100 (มากสุด)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-purple-50/40">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">1</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">อุ่นเครื่อง</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ความน่ากลัวของสัตว์</td>
+                <td class="py-2.5 px-3 text-slate-600">น่ารักมุ้งมิ้ง อยากเข้าไปกอด</td>
+                <td class="py-2.5 px-3 text-slate-600">สยองขวัญ เห็นแล้ววิ่งป่าราบ</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40 bg-slate-50/50">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">2</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">อุ่นเครื่อง</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ความหรูหราของอาหาร 1 มื้อ</td>
+                <td class="py-2.5 px-3 text-slate-600">กินประทังชีวิตช่วงสิ้นเดือน</td>
+                <td class="py-2.5 px-3 text-slate-600">หรูระดับมิชลิน กระเป๋าฉีก</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">3</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">อุ่นเครื่อง</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ขนาดของสิ่งของในบ้าน</td>
+                <td class="py-2.5 px-3 text-slate-600">เล็กจิ๋ว หล่นแล้วหาไม่เจอ</td>
+                <td class="py-2.5 px-3 text-slate-600">ใหญ่เบิ้ม ยกคนเดียวไม่ไหว</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40 bg-slate-50/50">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">4</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">สายฮา</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ของขวัญจับฉลากปีใหม่ที่อยากได้</td>
+                <td class="py-2.5 px-3 text-slate-600">ได้แล้วอยากแอบทิ้งไว้ในงาน</td>
+                <td class="py-2.5 px-3 text-slate-600">กรี๊ดบ้านแตก ยอมกราบคนซื้อ</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">5</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">สายฮา</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ของ 1 อย่างที่ต้องพกไปติดเกาะร้าง</td>
+                <td class="py-2.5 px-3 text-slate-600">พกไปทำไม เกะกะเปล่าๆ</td>
+                <td class="py-2.5 px-3 text-slate-600">ขาดไม่ได้ รอดตายแน่นอน</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40 bg-slate-50/50">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">6</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">สายฮา</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">พลังวิเศษที่อยากมีในชีวิตจริง</td>
+                <td class="py-2.5 px-3 text-slate-600">ไร้ประโยชน์ มีไปก็งั้นๆ</td>
+                <td class="py-2.5 px-3 text-slate-600">โคตรเทพ ครองโลกได้เลย</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">7</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold">สายฮา</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ความเจ็บปวดของอาการเจ็บตัว</td>
+                <td class="py-2.5 px-3 text-slate-600">จิ๊บๆ คันๆ แป๊บเดียวหาย</td>
+                <td class="py-2.5 px-3 text-slate-600">เจ็บเจียนตาย น้ำตาเล็ด</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40 bg-slate-50/50">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">8</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold">สุดปั่น</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ข้ออ้างมาสาย / ลางานที่เนียนที่สุด</td>
+                <td class="py-2.5 px-3 text-slate-600">พูดปุ๊บ หัวหน้าจับโป๊ะปั๊บ</td>
+                <td class="py-2.5 px-3 text-slate-600">เนียนกริบ แถมหัวหน้าสงสาร</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">9</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold">สุดปั่น</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ระดับความหัวร้อนในชีวิตประจำวัน</td>
+                <td class="py-2.5 px-3 text-slate-600">หงุดหงิดนิดๆ เดี๋ยวก็หาย</td>
+                <td class="py-2.5 px-3 text-slate-600">ปี๊ดแตก อยากวีนเดี๋ยวนี้</td>
+              </tr>
+              <tr class="hover:bg-purple-50/40 bg-slate-50/50">
+                <td class="py-2.5 px-3 text-center font-bold text-slate-500">10</td>
+                <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-xs font-semibold">สุดปั่น</span></td>
+                <td class="py-2.5 px-3 font-semibold text-navy">ความน่าอายถ้าเกิดต่อหน้าคนที่แอบชอบ</td>
+                <td class="py-2.5 px-3 text-slate-600">เขินนิดๆ พอขำๆ</td>
+                <td class="py-2.5 px-3 text-slate-600">อยากมุดแผ่นดินหนี ย้ายประเทศ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section B: 24 Just One DIY Words -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 print-flat avoid-break">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-heading font-bold text-lg text-indigo-900 flex items-center gap-2">
+            <span class="w-2.5 h-6 rounded-full bg-indigo-600 inline-block"></span>
+            ชุดที่ 2: 24 คำศัพท์สำหรับเกม Just One DIY
+          </h3>
+          <span class="text-xs text-slate-500 font-heading">คัดคำที่มีคำใบ้ยอดฮิตเยอะ เพื่อเพิ่มโอกาสคำใบ้ชนกันสุดฮา</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Tier 1: Warm-up -->
+          <div class="rounded-xl bg-emerald-50/60 border border-emerald-200 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-bold text-sm text-emerald-900">ระดับอุ่นเครื่อง</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-200/80 text-emerald-900 font-semibold">8 คำ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">1. หมูกระทะ</span>
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">2. ทุเรียน</span>
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">3. ชานมไข่มุก</span>
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">4. โดราเอมอน</span>
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">5. ลอตเตอรี่</span>
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">6. วินมอเตอร์ไซค์</span>
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">7. ยาดม</span>
+              <span class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">8. ส้มตำ</span>
+            </div>
+          </div>
+
+          <!-- Tier 2: Medium -->
+          <div class="rounded-xl bg-indigo-50/60 border border-indigo-200 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-bold text-sm text-indigo-900">ระดับกลาง (ชนกันยับ)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-200/80 text-indigo-900 font-semibold">8 คำ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">9. รองเท้าช้างดาว</span>
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">10. รถไฟฟ้า (BTS)</span>
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">11. เซเว่น (7-Eleven)</span>
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">12. แมลงสาบ</span>
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">13. หมอดู</span>
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">14. คาราโอเกะ</span>
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">15. ปลาทู</span>
+              <span class="bg-white border border-indigo-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">16. ชาเย็น</span>
+            </div>
+          </div>
+
+          <!-- Tier 3: Chaotic -->
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-heading font-bold text-sm text-rose-900">ระดับปั่น (ทายยากแต่ฮา)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-rose-200/80 text-rose-900 font-semibold">8 คำ</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">17. วันจันทร์</span>
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">18. สิ้นเดือน</span>
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">19. ผีอำ</span>
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">20. โบนัส</span>
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">21. ซานตาคลอส</span>
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">22. พาวเวอร์แบงก์</span>
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">23. น้ำปลาพริก</span>
+              <span class="bg-white border border-rose-200 rounded-lg px-2.5 py-1.5 text-center text-sm font-medium text-slate-800">24. รถติด</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 5: MASTER EQUIPMENT CHECKLIST, PREP TIPS & SIGN-OFF
+         ======================================================================= -->
+    <section id="checklist" class="scroll-mt-20 page-break-before space-y-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-navy text-amber-400 flex items-center justify-center font-heading font-bold text-base shrink-0">
+          05
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-heading font-bold text-navy">เช็กลิสต์อุปกรณ์ &amp; แนวทางการเตรียมงาน</h2>
+          <p class="text-xs sm:text-sm text-slate-500">รายการอุปกรณ์ทั้งหมดสำหรับ 27 ท่าน เน้นประหยัด หาง่าย และเตรียมล่วงหน้าได้ครบในชุดเดียว</p>
+        </div>
+      </div>
+
+      <!-- Equipment Checklist Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 print-flat avoid-break">
+        <h3 class="font-heading font-bold text-base text-navy mb-3 flex items-center gap-2">
+          <span>📦</span> รายการอุปกรณ์ที่ต้องเตรียม (Master Equipment Checklist)
+        </h3>
+        <div class="overflow-x-auto print-table-wrap rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-navy text-white font-heading text-xs sm:text-sm">
+                <th class="py-2.5 px-3 text-center w-14">เช็ก</th>
+                <th class="py-2.5 px-4">รายการอุปกรณ์ &amp; จำนวน</th>
+                <th class="py-2.5 px-4 w-48">สำหรับกิจกรรม</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 text-center">
+                  <input id="eq-1" type="checkbox" class="checklist-box w-4 h-4 accent-navy rounded cursor-pointer" />
+                </td>
+                <td class="py-3 px-4">
+                  <label for="eq-1" class="checklist-label font-medium text-slate-800 cursor-pointer">
+                    กระดาษโพสต์อิท (อย่างน้อย 30 แผ่น) หรือกระดาษ + เทปกาวกระดาษ
+                  </label>
+                </td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-heading font-medium">เกมที่ 1: Who Am I?</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-slate-50/40">
+                <td class="py-3 px-3 text-center">
+                  <input id="eq-2" type="checkbox" class="checklist-box w-4 h-4 accent-navy rounded cursor-pointer" />
+                </td>
+                <td class="py-3 px-4">
+                  <label for="eq-2" class="checklist-label font-medium text-slate-800 cursor-pointer">
+                    กระดาษ A4 พับครึ่ง (30–40 แผ่น) + ปากกาเมจิกหัวใหญ่ (24 ด้าม)
+                  </label>
+                </td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-heading font-medium">เกมที่ 3: Just One DIY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 text-center">
+                  <input id="eq-3" type="checkbox" class="checklist-box w-4 h-4 accent-navy rounded cursor-pointer" />
+                </td>
+                <td class="py-3 px-4">
+                  <label for="eq-3" class="checklist-label font-medium text-slate-800 cursor-pointer">
+                    กระดาษฉีกขนาดเล็ก (60 ใบ) + ปากกาลูกลื่น (10–27 ด้าม)
+                  </label>
+                </td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-heading font-medium">เกมที่ 2: Fishbowl</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-slate-50/40">
+                <td class="py-3 px-3 text-center">
+                  <input id="eq-4" type="checkbox" class="checklist-box w-4 h-4 accent-navy rounded cursor-pointer" />
+                </td>
+                <td class="py-3 px-4">
+                  <label for="eq-4" class="checklist-label font-medium text-slate-800 cursor-pointer">
+                    ชามหรือกล่องจับฉลาก (1 ใบ) + แก้วเปล่าติดป้ายทีม A, B, C (3 ใบ)
+                  </label>
+                </td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-heading font-medium">เกมที่ 2: Fishbowl</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-3 text-center">
+                  <input id="eq-5" type="checkbox" class="checklist-box w-4 h-4 accent-navy rounded cursor-pointer" />
+                </td>
+                <td class="py-3 px-4">
+                  <label for="eq-5" class="checklist-label font-medium text-slate-800 cursor-pointer">
+                    ชุดการ์ดเลข 1–100 ตัดแบ่งใส่ซองไว้ล่วงหน้า 9 ซอง (ซองละ 9 ใบ)
+                  </label>
+                </td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-heading font-medium">เกมที่ 4: Ito DIY</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50 bg-slate-50/40">
+                <td class="py-3 px-3 text-center">
+                  <input id="eq-6" type="checkbox" class="checklist-box w-4 h-4 accent-navy rounded cursor-pointer" />
+                </td>
+                <td class="py-3 px-4">
+                  <label for="eq-6" class="checklist-label font-medium text-slate-800 cursor-pointer">
+                    ไวท์บอร์ดหรือกระดาษฟลิปชาร์ตสรุปคะแนนรวม + มือถือจับเวลา + ไมโครโฟน
+                  </label>
+                </td>
+                <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-800 text-xs font-heading font-medium">อุปกรณ์กลางพิธีกร</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Quick Prep Tips -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 avoid-break">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs print-flat">
+          <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-heading font-bold flex items-center justify-center mb-2.5">1</div>
+          <h4 class="font-heading font-bold text-navy text-sm mb-1">แบ่ง 3 ทีมตั้งแต่ลงทะเบียน</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            ติดสติกเกอร์สีหรือระบุทีม (A, B, C ทีมละ 9 คน) ไว้ที่โต๊ะหรือตอนเข้างาน จะช่วยประหยัดเวลาจัดกลุ่มหน้างานได้ถึง 10 นาที
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs print-flat">
+          <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-800 font-heading font-bold flex items-center justify-center mb-2.5">2</div>
+          <h4 class="font-heading font-bold text-navy text-sm mb-1">แยกซองอุปกรณ์ล่วงหน้า</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            เตรียมซองเลขเกม Ito 9 ซอง และชุดกระดาษแยกไว้ตามทีม เมื่อถึงคิวเกมโยนซองให้หัวหน้าทีมแจกพร้อมกันได้เลยภายใน 10 วินาที
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs print-flat">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 font-heading font-bold flex items-center justify-center mb-2.5">3</div>
+          <h4 class="font-heading font-bold text-navy text-sm mb-1">โชว์กระดานคะแนนรวมตลอดงาน</h4>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            อัปเดตคะแนนสะสมของทีม A, B, C หลังจบทุกเกมบนไวท์บอร์ดหรือจอใหญ่ เพื่อสร้างบรรยากาศการเชียร์และลุ้นแชมป์รวมช่วงท้ายงาน
+          </p>
+        </div>
+      </div>
+
+      <!-- Executive Proposal Footer & Sign-off -->
+      <footer class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 print-flat avoid-break">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <div class="font-heading font-bold text-navy text-sm">เสนอแผนกิจกรรมงานเลี้ยงปีใหม่ — สมาชิก 27 ท่าน</div>
+            <p class="text-xs text-slate-500 mt-0.5">พร้อมปรับเปลี่ยนระยะเวลา ลำดับเกม และรายละเอียดตามความเหมาะสมและข้อเสนอแนะเพิ่มเติม</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-heading font-semibold self-start sm:self-auto">
+            ✨ New Year Party Plan
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-5 text-xs sm:text-sm text-slate-600">
+          <div class="space-y-4">
+            <div class="font-heading font-semibold text-navy">ผู้จัดทำ / เสนอแผนกิจกรรม</div>
+            <div class="border-b border-dashed border-slate-300 pt-5"></div>
+            <div class="flex justify-between text-xs text-slate-500">
+              <span>ลงชื่อ (........................................................)</span>
+              <span>วันที่ ....... / ....... / ...........</span>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="font-heading font-semibold text-navy">ผู้พิจารณา / อนุมัติแผนงาน</div>
+            <div class="border-b border-dashed border-slate-300 pt-5"></div>
+            <div class="flex justify-between text-xs text-slate-500">
+              <span>ลงชื่อ (........................................................)</span>
+              <span>วันที่ ....... / ....... / ...........</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FLOATING MC TIMER BUTTON & POPOVER MODAL (NO-PRINT)
+       ========================================================================= -->
+  <div class="no-print fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Timer Popover Card -->
+    <div
+      id="mcTimerPanel"
+      class="hidden w-80 max-w-[calc(100vw-2.5rem)] bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transition-all"
+      role="dialog"
+      aria-label="นาฬิกาจับเวลาพิธีกร"
+    >
+      <!-- Header -->
+      <div class="bg-navy text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span>⏱️</span>
+          <span class="font-heading font-semibold text-sm">นาฬิกาจับเวลาพิธีกร (MC Timer)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button
+            id="muteToggleBtn"
+            type="button"
+            onclick="toggleTimerSound()"
+            class="text-xs px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-slate-200 transition cursor-pointer"
+            title="เปิด/ปิดเสียงเตือนหมดเวลา"
+          >
+            🔊 เสียง
+          </button>
+          <button
+            type="button"
+            onclick="toggleTimerModal()"
+            class="p-1 rounded-md hover:bg-white/15 text-slate-300 hover:text-white transition cursor-pointer"
+            aria-label="ปิดนาฬิกาจับเวลา"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="p-4 space-y-4">
+        <!-- Quick Presets -->
+        <div>
+          <div class="text-[11px] font-heading font-semibold text-slate-500 uppercase mb-1.5">เลือกเวลาด่วนตามเกม</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              onclick="setTimerPreset(45, 'Fishbowl (45 วิ)')"
+              class="preset-btn px-2 py-2 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-900 font-heading font-semibold text-xs transition cursor-pointer"
+            >
+              45 วิ<span class="block text-[10px] font-normal text-amber-700">Fishbowl</span>
+            </button>
+            <button
+              type="button"
+              onclick="setTimerPreset(60, '1 นาที (ทั่วไป)')"
+              class="preset-btn px-2 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-heading font-semibold text-xs transition cursor-pointer"
+            >
+              1 นาที<span class="block text-[10px] font-normal text-indigo-700">Just One</span>
+            </button>
+            <button
+              type="button"
+              onclick="setTimerPreset(180, 'Ito DIY (3 นาที)')"
+              class="preset-btn px-2 py-2 rounded-xl border border-purple-200 bg-purple-50 hover:bg-purple-100 text-purple-900 font-heading font-semibold text-xs transition cursor-pointer"
+            >
+              3 นาที<span class="block text-[10px] font-normal text-purple-700">Ito DIY</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Digital Display & Progress Bar -->
+        <div id="timerDisplayBox" class="rounded-2xl bg-slate-900 text-white p-4 text-center transition-colors">
+          <div id="timerPresetLabel" class="text-xs font-heading text-amber-400 mb-1">Fishbowl (45 วิ)</div>
+          <div id="timerClock" class="font-heading font-bold text-5xl tracking-wider tabular-nums">00:45</div>
+          <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden mt-3">
+            <div id="timerProgressBar" class="h-full bg-amber-400 transition-all duration-300" style="width: 100%"></div>
+          </div>
+          <div id="timerStatusMsg" class="text-xs text-slate-300 mt-2 h-4 font-heading">พร้อมจับเวลา</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="timerStartPauseBtn"
+            type="button"
+            onclick="toggleStartPause()"
+            class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-semibold text-sm shadow-sm transition cursor-pointer"
+          >
+            ▶ เริ่มจับเวลา
+          </button>
+          <button
+            type="button"
+            onclick="resetTimer()"
+            class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-heading font-semibold text-sm border border-slate-200 transition cursor-pointer"
+          >
+            ↺ รีเซ็ต
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button
+      id="timerFab"
+      type="button"
+      onclick="toggleTimerModal()"
+      class="inline-flex items-center gap-2 px-4 py-3 rounded-full bg-navy hover:bg-amber-600 text-white font-heading font-semibold text-sm shadow-xl border-2 border-amber-400/70 transition-all duration-200 cursor-pointer"
+      title="เปิดนาฬิกาจับเวลาสำหรับพิธีกร"
+    >
+      <span>⏱️</span>
+      <span id="fabTimerText">นาฬิกาพิธีกร</span>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       JAVASCRIPT: INTERACTIVE MC TIMER & SOUND EFFECTS (SELF-CONTAINED)
+       ========================================================================= -->
+  <script>
+    // Timer State Variables
+    let totalDuration = 45;     // Default 45s (Fishbowl)
+    let remainingSeconds = 45;
+    let timerInterval = null;
+    let isRunning = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // DOM Elements
+    const panelEl = document.getElementById('mcTimerPanel');
+    const clockEl = document.getElementById('timerClock');
+    const presetLabelEl = document.getElementById('timerPresetLabel');
+    const progressEl = document.getElementById('timerProgressBar');
+    const statusMsgEl = document.getElementById('timerStatusMsg');
+    const startPauseBtnEl = document.getElementById('timerStartPauseBtn');
+    const displayBoxEl = document.getElementById('timerDisplayBox');
+    const fabTextEl = document.getElementById('fabTimerText');
+    const muteToggleBtnEl = document.getElementById('muteToggleBtn');
+
+    /**
+     * Format seconds into MM:SS
+     */
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    /**
+     * Play a clean Web Audio API beep without external audio files
+     */
+    function playBeep(frequency, durationMs, count = 1) {
+      if (!soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        for (let i = 0; i < count; i++) {
+          const startTime = audioCtx.currentTime + i * ((durationMs + 120) / 1000);
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(frequency, startTime);
+          gain.gain.setValueAtTime(0.18, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + durationMs / 1000);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + durationMs / 1000);
+        }
+      } catch (err) {
+        // Silently ignore audio errors in restricted environments
+      }
+    }
+
+    /**
+     * Update Timer UI (Display, Progress Bar, FAB Label)
+     */
+    function renderTimerUI() {
+      const formatted = formatTime(remainingSeconds);
+      clockEl.textContent = formatted;
+
+      const pct = totalDuration > 0 ? Math.max(0, (remainingSeconds / totalDuration) * 100) : 0;
+      progressEl.style.width = pct + '%';
+
+      // Color warnings when <= 10s or finished
+      if (remainingSeconds === 0) {
+        displayBoxEl.className = 'rounded-2xl bg-rose-700 text-white p-4 text-center transition-colors';
+        progressEl.className = 'h-full bg-rose-300 transition-all duration-300';
+      } else if (remainingSeconds <= 10 && isRunning) {
+        displayBoxEl.className = 'rounded-2xl bg-amber-900 text-white p-4 text-center transition-colors';
+        progressEl.className = 'h-full bg-rose-400 transition-all duration-300';
+      } else {
+        displayBoxEl.className = 'rounded-2xl bg-slate-900 text-white p-4 text-center transition-colors';
+        progressEl.className = 'h-full bg-amber-400 transition-all duration-300';
+      }
+
+      // Show live countdown on the floating button when timer is running
+      fabTextEl.textContent = isRunning ? formatted : 'นาฬิกาพิธีกร';
+    }
+
+    /**
+     * Toggle MC Timer Popover visibility
+     */
+    function toggleTimerModal() {
+      panelEl.classList.toggle('hidden');
+    }
+
+    /**
+     * Toggle sound on/off
+     */
+    function toggleTimerSound() {
+      soundEnabled = !soundEnabled;
+      muteToggleBtnEl.textContent = soundEnabled ? '🔊 เสียง' : '🔇 ปิดเสียง';
+    }
+
+    /**
+     * Set a quick preset duration (45s, 60s, 180s)
+     */
+    function setTimerPreset(seconds, label) {
+      pauseTimer();
+      totalDuration = seconds;
+      remainingSeconds = seconds;
+      presetLabelEl.textContent = label;
+      statusMsgEl.textContent = 'พร้อมจับเวลา';
+      renderTimerUI();
+    }
+
+    /**
+     * Start or Pause the countdown
+     */
+    function toggleStartPause() {
+      if (isRunning) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (remainingSeconds <= 0) {
+        remainingSeconds = totalDuration;
+      }
+      isRunning = true;
+      startPauseBtnEl.textContent = '⏸ พักชั่วคราว';
+      startPauseBtnEl.className = 'py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-heading font-semibold text-sm shadow-sm transition cursor-pointer';
+      statusMsgEl.textContent = 'กำลังจับเวลา...';
+      renderTimerUI();
+
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        if (remainingSeconds <= 3 && remainingSeconds > 0) {
+          playBeep(660, 120, 1);
+        }
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          pauseTimer();
+          statusMsgEl.textContent = '🔔 หมดเวลาแล้ว!';
+          playBeep(880, 220, 3);
+        }
+        renderTimerUI();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      isRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      startPauseBtnEl.textContent = '▶ เริ่มจับเวลา';
+      startPauseBtnEl.className = 'py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-heading font-semibold text-sm shadow-sm transition cursor-pointer';
+      if (remainingSeconds > 0 && remainingSeconds < totalDuration) {
+        statusMsgEl.textContent = 'พักเวลาชั่วคราว';
+      }
+      renderTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = totalDuration;
+      statusMsgEl.textContent = 'พร้อมจับเวลา';
+      renderTimerUI();
+    }
+
+    // Initialize display on load
+    renderTimerUI();
+  </script>
+</body>
+</html>
