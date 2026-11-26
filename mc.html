@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>โหมดพิธีกร — งานเลี้ยงปีใหม่ 27 ท่าน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1E293B; --dark: #0F172A; --gold: #D97706; --gold2: #F59E0B; --goldsoft: #FEF3C7;
+      --bg: #F1F5F9; --line: #E2E8F0; --muted: #64748B;
+      --A: #E11D48; --B: #2563EB; --C: #16A34A;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: 'Sarabun', sans-serif; background: var(--bg); color: var(--navy);
+      -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    }
+    h1, h2, h3, h4, .h { font-family: 'Prompt', sans-serif; margin: 0; }
+    p { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; touch-action: manipulation; }
+    a { color: inherit; }
+
+    /* ---------- Top bar ---------- */
+    .top {
+      position: sticky; top: 0; z-index: 30; background: var(--dark); color: #fff;
+      padding: 10px 14px; padding-top: calc(10px + env(safe-area-inset-top));
+      display: flex; align-items: center; gap: 8px; border-bottom: 2px solid rgba(245,158,11,.55);
+    }
+    .top .ttl { flex: 1; min-width: 0; }
+    .top .ttl b { font-family: 'Prompt'; font-size: 16px; display: block; line-height: 1.2; }
+    .top .ttl small { color: #94A3B8; font-size: 11px; }
+    .pill {
+      background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px; padding: 7px 12px; font-family: 'Prompt'; font-weight: 600;
+      font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap;
+    }
+    .pill.run { background: var(--gold); border-color: var(--gold2); }
+    .pill.warn { background: #BE123C; border-color: #FB7185; animation: pulse 1s infinite; }
+    .pill.over { background: #BE123C; border-color: #FB7185; }
+    .ibtn { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); font-size: 17px; display: inline-flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; }
+    .ibtn.on { background: var(--gold); border-color: var(--gold2); }
+    @keyframes pulse { 50% { opacity: .65; } }
+
+    main { max-width: 760px; margin: 0 auto; padding: 12px 12px 8px; }
+
+    /* ---------- Bottom nav ---------- */
+    .nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff;
+      border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -4px 16px rgba(15,23,42,.06);
+    }
+    .nav button { padding: 7px 0 9px; color: var(--muted); font-family: 'Prompt'; font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .nav button span { font-size: 20px; line-height: 1.2; }
+    .nav button.on { color: var(--gold); font-weight: 600; }
+
+    /* ---------- Building blocks ---------- */
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .card > h3 { font-size: 15px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .lbl { font-family: 'Prompt'; font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 13px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .row > .btn { flex: 1 1 0; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .mt { margin-top: 10px; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; padding: 8px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-family: 'Prompt'; font-size: 13px; font-weight: 500; }
+    .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .chip .x2 { font-size: 10px; background: var(--gold); color: #fff; border-radius: 6px; padding: 1px 5px; margin-left: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 14px;
+      border-radius: 12px; font-family: 'Prompt'; font-weight: 600; font-size: 14px;
+      background: #F8FAFC; border: 1px solid var(--line); color: var(--navy); text-decoration: none; text-align: center;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn.gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .btn.ok { background: #059669; border-color: #059669; color: #fff; }
+    .btn.bad { background: #FFF1F2; border-color: #FECDD3; color: #BE123C; }
+    .btn.big { width: 100%; padding: 20px; font-size: 22px; border-radius: 18px; }
+    .btn.sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+    .btn.block { width: 100%; }
+    .btn:disabled { opacity: .35; pointer-events: none; }
+    .tdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--tc); flex: 0 0 auto; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: 'Prompt'; font-size: 11px; font-weight: 600; }
+    details.script summary, details.more summary { font-family: 'Prompt'; font-weight: 600; font-size: 14px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after { content: '▾'; color: var(--muted); }
+    details[open] summary::after { content: '▴'; }
+    details.script { background: #FFFBEB; border-color: #FDE68A; }
+    details.script .line { background: #fff; border-left: 4px solid var(--gold2); border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+    details.script .line p { font-style: italic; font-size: 15px; line-height: 1.55; margin-top: 4px; }
+    ol.rules { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
+    ol.rules li + li { margin-top: 4px; }
+
+    /* ---------- Score strip ---------- */
+    .strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .strip button { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--tc); border-radius: 14px; padding: 8px 10px; text-align: left; }
+    .strip .n { font-family: 'Prompt'; font-weight: 700; font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .strip .nm { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ---------- Run of show ---------- */
+    .step { position: relative; padding-left: 50px; }
+    .step .num { position: absolute; left: 12px; top: 14px; width: 28px; height: 28px; border-radius: 50%; background: #E2E8F0; color: var(--muted); font-family: 'Prompt'; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .step.done { opacity: .6; }
+    .step.done .num { background: #059669; color: #fff; }
+    .step.cur { border: 2px solid var(--gold2); box-shadow: 0 6px 20px rgba(217,119,6,.15); }
+    .step.cur .num { background: var(--gold); color: #fff; }
+    .step h3 { font-size: 16px; margin: 4px 0 4px; }
+    .step .when { font-family: 'Prompt'; font-size: 12px; font-weight: 600; color: var(--gold); }
+
+    /* ---------- Game header ---------- */
+    .ghead { background: var(--gc); color: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+    .ghead h2 { font-size: 20px; line-height: 1.25; }
+    .ghead h2 small { font-size: 14px; font-weight: 500; opacity: .85; }
+    .ghead .sub { font-size: 13px; opacity: .9; margin-top: 2px; }
+
+    /* ---------- Word / prompt cards ---------- */
+    .wordcard { background: var(--dark); color: #fff; border-radius: 18px; padding: 18px; text-align: center; }
+    .wordcard .w { font-family: 'Prompt'; font-weight: 700; font-size: clamp(34px, 11vw, 56px); line-height: 1.15; margin: 10px 0 12px; word-break: break-word; }
+    .wordcard .w.hide { color: #475569; letter-spacing: .1em; font-size: 30px; }
+    .wordcard .lbl { color: #FCD34D; }
+    .scale { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; }
+    .scale div { background: rgba(255,255,255,.08); border-radius: 12px; padding: 8px 10px; font-size: 13px; line-height: 1.4; }
+    .scale b { display: block; font-family: 'Prompt'; font-size: 18px; color: #FCD34D; }
+
+    /* ---------- Team rows ---------- */
+    .trow { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .trow:first-of-type { border-top: 0; }
+    .trow .tn { flex: 1; min-width: 0; font-family: 'Prompt'; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .mark { min-width: 64px; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-family: 'Prompt'; font-weight: 600; font-size: 14px; }
+    .mark.ok.on { background: #059669; border-color: #059669; color: #fff; }
+    .mark.no.on { background: #64748B; border-color: #64748B; color: #fff; }
+    .joints { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin-top: 6px; }
+    .joints button { padding: 9px 0; border-radius: 9px; border: 1px solid var(--line); background: #fff; font-family: 'Prompt'; font-weight: 600; font-size: 14px; }
+    .joints button.on { background: var(--tc); border-color: var(--tc); color: #fff; }
+    .pts { font-family: 'Prompt'; font-weight: 700; font-size: 15px; white-space: nowrap; }
+
+    table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.t th, table.t td { padding: 8px 6px; text-align: center; border-bottom: 1px solid var(--line); }
+    table.t th { font-family: 'Prompt'; font-size: 12px; color: var(--muted); font-weight: 600; }
+    table.t td:first-child, table.t th:first-child { text-align: left; }
+    table.t tr.tot td { font-family: 'Prompt'; font-weight: 700; background: #FFFBEB; border-bottom: 0; }
+    table.t tr.cur td { background: #F8FAFC; }
+
+    /* ---------- Fishbowl ---------- */
+    .turn { border-radius: 18px; padding: 16px; color: #fff; background: var(--tc); }
+    .turn .who { font-family: 'Prompt'; font-size: 22px; font-weight: 700; line-height: 1.2; }
+    .turn .clock { font-family: 'Prompt'; font-weight: 700; font-size: 64px; line-height: 1; font-variant-numeric: tabular-nums; text-align: center; margin: 12px 0 10px; }
+    .turn [data-tbox][data-state="warn"] .clock, .turn [data-tbox][data-state="over"] .clock { color: #FEF08A; }
+    .turn .btn.big { background: #fff; color: var(--tc); border-color: #fff; font-size: 24px; }
+    .turn .btn.ghost { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.35); color: #fff; }
+    .bowl { height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .bowl > div { height: 100%; background: var(--gold2); transition: width .2s; }
+    .roundbanner { border-radius: 14px; padding: 12px 14px; background: var(--rc); color: #fff; margin-bottom: 12px; }
+    .roundbanner b { font-family: 'Prompt'; font-size: 17px; }
+
+    /* ---------- Timer view ---------- */
+    .tbox { background: var(--dark); color: #fff; border-radius: 20px; padding: 22px 16px; text-align: center; transition: background .2s; }
+    .tbox[data-state="warn"] { background: #7C2D12; }
+    .tbox[data-state="over"] { background: #9F1239; }
+    .tbox .clock { font-family: 'Prompt'; font-weight: 700; font-size: clamp(72px, 26vw, 120px); line-height: 1; font-variant-numeric: tabular-nums; margin: 8px 0 14px; }
+    .tbar { height: 8px; background: rgba(255,255,255,.15); border-radius: 999px; overflow: hidden; }
+    .tbar > div { height: 100%; background: var(--gold2); transition: width .25s linear; }
+    .tbox .lbl { color: #FCD34D; font-size: 13px; }
+
+    /* ---------- Scoreboard ---------- */
+    .team3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .tcard { background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--tc); border-radius: 16px; padding: 10px; text-align: center; }
+    .tcard .medal { font-size: 22px; height: 28px; }
+    .tcard .n { font-family: 'Prompt'; font-weight: 700; font-size: 40px; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--tc); }
+    .tcard input { width: 100%; text-align: center; border: 1px dashed transparent; border-radius: 8px; padding: 3px; font-family: 'Prompt'; font-weight: 600; font-size: 14px; background: transparent; }
+    .tcard input:focus { border-color: var(--line); outline: none; background: #F8FAFC; }
+    .adj { display: inline-flex; align-items: center; gap: 4px; }
+    .adj button { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-weight: 700; font-size: 15px; line-height: 1; }
+    .adj .v { min-width: 26px; font-family: 'Prompt'; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .manual { display: block; font-size: 10px; color: var(--gold); }
+
+    input.txt { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 15px; }
+    input.txt:focus, select.txt:focus { outline: 2px solid var(--gold2); outline-offset: 0; }
+    select.txt { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 14px; }
+    .switch { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+    .switch input { width: 20px; height: 20px; accent-color: var(--gold); }
+    .winner { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+    .winner .o { width: 28px; text-align: center; font-size: 18px; }
+    .winner .nm { flex: 1; font-weight: 600; }
+    .dealt { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .dealt span { min-width: 40px; text-align: center; padding: 6px 8px; border-radius: 9px; background: #F8FAFC; border: 1px solid var(--line); font-family: 'Prompt'; font-weight: 600; }
+
+    /* ---------- Big-screen overlay ---------- */
+    #big { position: fixed; inset: 0; z-index: 60; background: radial-gradient(circle at 20% 10%, #273449, #0F172A 70%); color: #fff; display: flex; flex-direction: column; padding: calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom)); }
+    #big[hidden] { display: none; }
+    #big .bigtop { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    #big .bigbody { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; overflow: auto; }
+    #big .lbl { color: #FCD34D; font-size: clamp(14px, 2.4vw, 22px); }
+    .bigword { font-family: 'Prompt'; font-weight: 700; font-size: clamp(56px, 16vw, 200px); line-height: 1.1; word-break: break-word; }
+    .bigprompt { font-family: 'Prompt'; font-weight: 700; font-size: clamp(34px, 8vw, 96px); line-height: 1.2; }
+    #big .scale { width: min(100%, 900px); font-size: clamp(15px, 2.4vw, 26px); }
+    #big .scale b { font-size: clamp(22px, 4vw, 44px); }
+    .bigteams { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vw, 24px); width: min(100%, 1100px); }
+    .bigteams > div { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); border-top: 8px solid var(--tc); border-radius: 22px; padding: clamp(10px, 2vw, 26px) 8px; }
+    .bigteams .medal { font-size: clamp(30px, 6vw, 70px); height: 1.2em; }
+    .bigteams .nm { font-family: 'Prompt'; font-weight: 600; font-size: clamp(16px, 3vw, 36px); }
+    .bigteams .n { font-family: 'Prompt'; font-weight: 700; font-size: clamp(56px, 13vw, 170px); line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .bigteams .lead { outline: 3px solid #FCD34D; }
+    .bigclock { font-family: 'Prompt'; font-weight: 700; font-variant-numeric: tabular-nums; font-size: clamp(22px, 4vw, 40px); }
+    .bigclock[data-state="warn"], .bigclock[data-state="over"] { color: #FDA4AF; }
+
+    #toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px); background: var(--dark); color: #fff; padding: 11px 16px; border-radius: 12px; font-family: 'Prompt'; font-size: 14px; opacity: 0; transition: all .25s; z-index: 70; max-width: calc(100% - 32px); text-align: center; pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 700px) {
+      .strip .n { font-size: 28px; }
+      .tcard .n { font-size: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top">
+    <div class="ttl">
+      <b>🎤 โหมดพิธีกร</b>
+      <small>งานเลี้ยงปีใหม่ • 27 ท่าน • 3 ทีม</small>
+    </div>
+    <button id="pill" class="pill" data-a="tab" data-v="timer" aria-label="เปิดนาฬิกาจับเวลา">⏱ จับเวลา</button>
+    <button id="wakeBtn" class="ibtn" data-a="wake" title="กันจอดับระหว่างงาน" aria-label="กันจอดับ">☀️</button>
+    <a class="ibtn" href="./" title="กลับไปหน้าเอกสารแผนงาน" aria-label="เอกสารแผนงาน">📄</a>
+  </header>
+
+  <main id="view"></main>
+
+  <nav class="nav" aria-label="เมนูหลัก">
+    <button data-a="tab" data-v="run"><span>📋</span>คิวงาน</button>
+    <button data-a="tab" data-v="game"><span>🎲</span>เกม</button>
+    <button data-a="tab" data-v="score"><span>🏆</span>คะแนน</button>
+    <button data-a="tab" data-v="timer"><span>⏱️</span>จับเวลา</button>
+  </nav>
+
+  <div id="big" hidden>
+    <div class="bigtop">
+      <div class="bigclock" data-tbox><span data-clock>00:45</span></div>
+      <button class="btn" data-a="closeBig" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">✕ ปิดเต็มจอ</button>
+    </div>
+    <div class="bigbody"></div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   DATA (เนื้อหาจากเอกสารแผนงาน)
+   ===================================================================== */
+const KEY = 'nyp-mc-v1';
+const TEAMS = ['A', 'B', 'C'];
+const TC = { A: 'var(--A)', B: 'var(--B)', C: 'var(--C)' };
+
+const GAMES = {
+  g1: { no: 1, name: 'Who Am I?', th: 'แปะหลังทายชื่อ', color: '#047857' },
+  g2: { no: 2, name: 'Fishbowl', th: 'โถปลา 3 ยก', color: '#C2410C' },
+  g3: { no: 3, name: 'Just One DIY', th: 'ใบ้คำเดียวห้ามซ้ำ', color: '#4338CA' },
+  g4: { no: 4, name: 'Ito DIY', th: 'เรียงเลขสื่อใจ', color: '#7E22CE' },
+};
+const GAME_ORDER = ['g1', 'g3', 'g4', 'g2'];
+
+const RUN = [
+  { game: 'g1', when: 'ช่วงลงทะเบียน / ทานอาหาร', dur: '15–20 นาที', desc: 'แปะชื่อปริศนาตั้งแต่ทยอยเข้างาน ให้เดินคุยระหว่างทานอาหาร มอบรางวัล 3–5 คนแรกที่ทายถูก' },
+  { game: 'g3', when: 'นาทีที่ 00 – 15', dur: '15 นาที', desc: 'แข่งพร้อมกันทั้ง 3 ทีม 4–5 รอบ อุ่นเครื่องบนโต๊ะ ไม่ต้องลุกย้ายที่' },
+  { game: 'g4', when: 'นาทีที่ 15 – 35', dur: '20 นาที', desc: 'แยก 3 มุมห้อง เล่น 2–3 รอบ ทุกคนได้คุยครบทั้ง 9 คน (รอบ 3 คะแนน ×2)' },
+  { game: 'g2', when: 'นาทีที่ 35 – 60', dur: '25 นาที', desc: 'สูตรกระชับ เขียนคนละ 1 คำ (27 คำ) เล่นครบ 3 ยก — ถ้ามีเวลา 90 นาที ใช้โหมด 54 คำ' },
+  { game: null, when: 'ปิดท้าย', dur: '5 นาที', title: 'ประกาศแชมป์รวม & มอบรางวัล', desc: 'เปิดกระดานคะแนนเต็มจอ ประกาศทีมแชมป์รวมทั้ง 4 เกม' },
+];
+
+const RULES = {
+  g1: [
+    'เขียนชื่อคนดัง / ตัวการ์ตูน / สิ่งของ แปะหลังเพื่อน ห้ามเจ้าตัวเห็น',
+    'ถามได้เฉพาะคำถามที่ตอบ "ใช่ / ไม่ใช่ / อาจจะ"',
+    'คุยกับ 1 คน ถามได้แค่ 1–2 ข้อ แล้วต้องเปลี่ยนคนคุยทันที',
+    'มั่นใจแล้วเดินมากระซิบเฉลยกับพิธีกร — 3–5 คนแรกได้รางวัล',
+  ],
+  g3: [
+    'แต่ละทีมส่ง "คนทาย" 1 คน ยืนหันหลังหน้าห้อง',
+    'พิธีกรชูคำให้อีก 8 คนในทีมดู (กดปุ่ม ⛶ เต็มจอ แล้วชูมือถือ)',
+    'เขียนคำใบ้คนละ 1 คำ ห้ามปรึกษา ห้ามใช้รากศัพท์เดียวกับโจทย์',
+    'หงายเทียบกันในทีม คำซ้ำ / ความหมายเดียวกัน คว่ำทิ้งทั้งหมด',
+    'คนทายหันมาดูคำใบ้ที่เหลือ ทายได้ 1 ครั้ง ถูก = +1',
+  ],
+  g4: [
+    'หัวหน้าทีมแจกเลขลับ 1–100 คนละ 1 ใบ ห้ามบอกเลข ห้ามใบ้เป็นสัดส่วน',
+    'พิธีกรอ่านโจทย์ ย้ำว่าเลข 1 = น้อยสุด, 100 = มากสุด',
+    'คุยกัน 3 นาที แล้วยืนเรียงแถว ซ้าย (น้อย) → ขวา (มาก)',
+    'หมดเวลาห้ามขยับ เฉลยทีละทีม A → B → C ถามคำใบ้ออกไมค์ก่อนหงายเลข',
+  ],
+};
+
+const FISH_ROUNDS = {
+  1: { name: 'อธิบายเต็มที่', rule: 'พูดอธิบายยังไงก็ได้ ห้ามพูดคำในกระดาษ ห้ามสะกด ห้ามแปลภาษา', color: '#B45309' },
+  2: { name: 'ใบ้คำเดียว', rule: 'พูดได้แค่ 1 คำ ห้ามทำท่าทาง — พูดเกินถือว่าฟาวล์ ข้ามใบนั้น', color: '#C2410C' },
+  3: { name: 'ท่าทางล้วน', rule: 'ห้ามออกเสียงแม้แต่แอะเดียว ใช้ภาษากายและท่าทางล้วนๆ', color: '#BE123C' },
+};
+
+const JUST_ONE_WORDS = [
+  'หมูกระทะ', 'ทุเรียน', 'ชานมไข่มุก', 'โดราเอมอน', 'ลอตเตอรี่', 'วินมอเตอร์ไซค์', 'ยาดม', 'ส้มตำ',
+  'รองเท้าช้างดาว', 'รถไฟฟ้า (BTS)', 'เซเว่น (7-Eleven)', 'แมลงสาบ', 'หมอดู', 'คาราโอเกะ', 'ปลาทู', 'ชาเย็น',
+  'วันจันทร์', 'สิ้นเดือน', 'ผีอำ', 'โบนัส', 'ซานตาคลอส', 'พาวเวอร์แบงก์', 'น้ำปลาพริก', 'รถติด',
+];
+
+const LEVEL = { 1: 'อุ่นเครื่อง', 2: 'สายฮา', 3: 'สุดปั่น' };
+const ITO_PROMPTS = [
+  { lv: 1, t: 'ความน่ากลัวของสัตว์', lo: 'น่ารักมุ้งมิ้ง อยากเข้าไปกอด', hi: 'สยองขวัญ เห็นแล้ววิ่งป่าราบ' },
+  { lv: 1, t: 'ความหรูหราของอาหาร 1 มื้อ', lo: 'กินประทังชีวิตช่วงสิ้นเดือน', hi: 'หรูระดับมิชลิน กระเป๋าฉีก' },
+  { lv: 1, t: 'ขนาดของสิ่งของในบ้าน', lo: 'เล็กจิ๋ว หล่นแล้วหาไม่เจอ', hi: 'ใหญ่เบิ้ม ยกคนเดียวไม่ไหว' },
+  { lv: 2, t: 'ของขวัญจับฉลากปีใหม่ที่อยากได้', lo: 'ได้แล้วอยากแอบทิ้งไว้ในงาน', hi: 'กรี๊ดบ้านแตก ยอมกราบคนซื้อ' },
+  { lv: 2, t: 'ของ 1 อย่างที่ต้องพกไปติดเกาะร้าง', lo: 'พกไปทำไม เกะกะเปล่าๆ', hi: 'ขาดไม่ได้ รอดตายแน่นอน' },
+  { lv: 2, t: 'พลังวิเศษที่อยากมีในชีวิตจริง', lo: 'ไร้ประโยชน์ มีไปก็งั้นๆ', hi: 'โคตรเทพ ครองโลกได้เลย' },
+  { lv: 2, t: 'ความเจ็บปวดของอาการเจ็บตัว', lo: 'จิ๊บๆ คันๆ แป๊บเดียวหาย', hi: 'เจ็บเจียนตาย น้ำตาเล็ด' },
+  { lv: 3, t: 'ข้ออ้างมาสาย / ลางานที่เนียนที่สุด', lo: 'พูดปุ๊บ หัวหน้าจับโป๊ะปั๊บ', hi: 'เนียนกริบ แถมหัวหน้าสงสาร' },
+  { lv: 3, t: 'ระดับความหัวร้อนในชีวิตประจำวัน', lo: 'หงุดหงิดนิดๆ เดี๋ยวก็หาย', hi: 'ปี๊ดแตก อยากวีนเดี๋ยวนี้' },
+  { lv: 3, t: 'ความน่าอายถ้าเกิดต่อหน้าคนที่แอบชอบ', lo: 'เขินนิดๆ พอขำๆ', hi: 'อยากมุดแผ่นดินหนี ย้ายประเทศ' },
+];
+
+const SCRIPTS = {
+  g1: [
+    ['ช่วงเปิดเกม / อธิบายกติกา', 'สวัสดีปีใหม่ทุกท่านครับ! ก่อนเข้าช่วงเกมหลัก ระหว่างทานอาหารเรามีเกมอุ่นเครื่องสนุกๆ ชื่อว่า \'Who Am I? แปะหลังทายชื่อ\' ครับ ตอนนี้ทุกคนมีชื่อปริศนาแปะอยู่ที่หลังแล้ว กติกาง่ายมากครับ เดินคุยกับเพื่อนแล้วถามคำถามที่ตอบได้แค่ \'ใช่\' หรือ \'ไม่ใช่\' ห้ามถามตรงๆ และคุย 1 คนถามได้ไม่เกิน 2 ข้อแล้วเปลี่ยนคนคุยนะครับ!'],
+    ['ช่วงบิลด์ระหว่างเล่น', 'ตอนนี้มีคนเริ่มเดินวนถามกันแล้วนะครับ ใครมั่นใจว่าตัวเองคือใคร เดินมากระซิบเฉลยที่ผมได้เลย เรามีรางวัลให้ 3 คนแรกที่ทายถูกครับ!'],
+    ['ช่วงปิดเกม / เฉลย', 'ครบ 3 ท่านแรกแล้วครับ! ขอเสียงปรบมือให้ผู้ชนะด้วยครับ ส่วนใครที่ยังไม่รู้ว่าตัวเองคือใคร หันหลังให้เพื่อนแกะมาดูได้เลยครับ จะได้รู้ว่าเพื่อนแกงเราขนาดไหน!'],
+  ],
+  g2: [
+    ['ช่วงเปิดเกม / อธิบายกติกา', 'เข้าสู่เกมไฮไลต์ของงานวันนี้ครับ \'Fishbowl โถปลา 3 ยก\'! ตอนนี้คำที่ทุกคนแอบเขียนอยู่ในชามนี้หมดแล้ว กติกาคือเราจะใช้คำชุดเดิมนี้เล่นวนกัน 3 ยกครับ ผลัดกันทีมละ 45 วินาที ยกแรกอธิบายเต็มที่ห้ามพูดคำนั้น ใครทายถูกหย่อนใส่แก้วทีมตัวเอง ยกสองจะเหลือแค่ 1 คำ และยกสามคือท่าทางล้วนๆ ดังนั้นตอนทีมอื่นเล่น อย่ามัวแต่ขำ ให้ช่วยกันจำคำด้วยนะครับ!'],
+    ['ช่วงเปลี่ยนยก / บิลด์ความมันส์', 'จบยกที่ 1 ไปแล้วครับ คะแนนสูสีมาก! ตอนนี้เราเทคำชุดเดิมทั้งหมดลงชามใหม่ เข้าสู่ยกที่ 2 \'ใบ้ได้แค่ 1 คำเท่านั้น\' ห้ามทำท่า ห้ามพูดเกิน 1 คำ เผลอพูดเกินถือว่าฟาวล์ข้ามใบนั้นเลยนะครับ พร้อมแล้ว ทีมต่อไปเชิญครับ!'],
+    ['ช่วงปิดเกม / สรุปผล', 'หมดเวลาของยกที่ 3 แล้วครับ! เมื่อกี้ท่าจิ้งจกกับท่าวิ่งนี่เอาไปเลยสิบคะแนนเต็ม มาดูคะแนนรวมทั้ง 3 ยกกันครับว่าทีมไหนจะคว้าแชมป์โถปลาไปครอง!'],
+  ],
+  g3: [
+    ['ช่วงเปิดเกม / อธิบายกติกา', 'เกมต่อมาเล่นพร้อมกันทั้ง 3 ทีมเลยครับ ชื่อเกม \'Just One ใบ้คำเดียวห้ามซ้ำ\' ขอตัวแทนทีมละ 1 คนออกมายืนหันหลังให้ผมครับ! เพื่อนอีก 8 คนที่เหลือเดี๋ยวดูคำจากผมแล้วแอบเขียนคำใบ้คนละ 1 คำ ห้ามคุยกันนะครับ ความโหดคือถ้าใจตรงกันเขียนคำซ้ำกัน เราจะตัดทิ้งหมดเลย! ระวังอย่าคิดเหมือนกันจนเพื่อนไม่เหลือคำใบ้นะครับ'],
+    ['ช่วงตัดคำซ้ำ / บิลด์เสียงฮา', 'หมดเวลาเขียนครับ วางปากกา! ตอนนี้เพื่อน 8 คนหันกระดาษคุยกันเองในทีมเลยครับ คำไหนซ้ำกันคว่ำทิ้งให้หมด! โอ้โห ทีม A ตัดทิ้งไป 6 ใบแล้วครับ เหลือคำใบ้แค่ 2 คำ... คนทายหันกลับมาได้ครับ!'],
+    ['ช่วงปิดเกม / สรุปคะแนน', 'ครบ 5 รอบแล้วครับ เกมนี้พิสูจน์เลยว่าทีมไหนใจตรงกันเกินไปจนพัง ทีมไหนรู้ใจกันจริง มาสรุปคะแนนกันครับ!'],
+  ],
+  g4: [
+    ['ช่วงเปิดเกม / อธิบายกติกา', 'มาถึงเกมวัดใจทีมเวิร์กครับ \'Ito เรียงเลขสื่อใจ\'! ตอนนี้ทุกคนได้รับเลขลับ 1 ถึง 100 ไปแล้ว ห้ามบอกเลขใครเด็ดขาดนะครับ เดี๋ยวผมจะให้โจทย์ 1 ข้อ ให้แต่ละทีมมีเวลา 3 นาทีในการคุยกันด้วยคำใบ้ แล้วมายืนเรียงแถวจากเลขน้อยสุดทางซ้าย ไปมากสุดทางขวา... โจทย์รอบที่ 1 คือ \'ความน่ากลัวของสัตว์\' เลข 1 คือมุ้งมิ้งน่ารัก เลข 100 คือสยองขวัญวิ่งป่าราบ จับเวลา 3 นาที เริ่มครับ!'],
+    ['ช่วงเฉลย / บิลด์เสียงฮาทั้งห้อง', 'หมดเวลา! มือไขว้หลังห้ามสลับที่แล้วครับ! ทีม B กับ C หันมามุงดูทีม A ก่อนนะครับ... มาที่คนซ้ายสุดครับ เมื่อกี้คุณใบ้คำว่าอะไรครับ? (\'ลูกแมว\') เปิดเลขครับ... เลข 8! คนต่อไปใบ้ว่าอะไรครับ? (\'แมลงสาบบินได้\') โอ้โห มาดูกันว่าจะรอดหรือจะพาทีมพัง... เปิดเลขครับ!!'],
+    ['ช่วงปิดเกม / สรุปคะแนน', 'ครบทั้ง 3 รอบแล้วครับ เกมนี้ทำให้เรารู้เลยว่ามาตรฐานความกลัวของแต่ละคนไม่เท่ากันจริงๆ ขอสรุปคะแนนรวมของเกม Ito ครับ!'],
+  ],
+};
+
+/* =====================================================================
+   STATE (บันทึกอัตโนมัติในเครื่อง — รีเฟรชหน้าแล้วคะแนนไม่หาย)
+   ===================================================================== */
+const z = () => ({ A: 0, B: 0, C: 0 });
+const nul = () => ({ A: null, B: null, C: null });
+const range = n => Array.from({ length: n }, (_, i) => i);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function freshJustOne() { return { deck: shuffle(range(JUST_ONE_WORDS.length)), pos: 0, round: 1, show: false, results: {} }; }
+function freshIto() { return { round: 1, prompt: { 1: 0, 2: 3, 3: 7 }, joints: { 1: nul(), 2: nul(), 3: nul() } }; }
+function freshFish(mode) { return { mode: mode || 27, round: 1, remaining: mode || 27, turn: 0, player: { A: 1, B: 1, C: 1 }, skip: false, scores: { 1: z(), 2: z(), 3: z() }, roundOver: false, done: false }; }
+function freshWho() { return { bonus: true, winners: [] }; }
+function freshState() {
+  return {
+    v: 1, tab: 'run', gameTab: 'g1', step: 0,
+    teamNames: { A: 'ทีม A', B: 'ทีม B', C: 'ทีม C' },
+    manual: { g1: z(), g2: z(), g3: z(), g4: z() },
+    whoami: freshWho(), justone: freshJustOne(), ito: freshIto(), fish: freshFish(27),
+  };
+}
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {}
+  return freshState();
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+let S = load();
+const ui = { pendingTeam: 'A', big: null, deal: null };
+
+/* ---------- Scoring ---------- */
+function itoPts(j, r) { if (j == null) return 0; return (j + (j === 8 ? 2 : 0)) * (r === 3 ? 2 : 1); }
+function autoScore(g, t) {
+  if (g === 'g1') return S.whoami.bonus ? S.whoami.winners.filter(w => w.team === t).length : 0;
+  if (g === 'g3') return Object.values(S.justone.results).filter(r => r && r[t] === 1).length;
+  if (g === 'g4') return [1, 2, 3].reduce((s, r) => s + itoPts(S.ito.joints[r][t], r), 0);
+  if (g === 'g2') return [1, 2, 3].reduce((s, r) => s + S.fish.scores[r][t], 0);
+  return 0;
+}
+const gameScore = (g, t) => autoScore(g, t) + S.manual[g][t];
+const total = t => GAME_ORDER.reduce((s, g) => s + gameScore(g, t), 0);
+function ranks() {
+  const tot = {}; TEAMS.forEach(t => tot[t] = total(t));
+  const r = {}; TEAMS.forEach(t => r[t] = 1 + TEAMS.filter(u => tot[u] > tot[t]).length);
+  return { tot, r };
+}
+const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tn = t => esc(S.teamNames[t]);
+const fmt = sec => String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+let toastT = null;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600); }
+
+/* =====================================================================
+   TIMER (อิงเวลาจริง — แม่นแม้จอดับชั่วครู่)
+   ===================================================================== */
+const T = { total: 45, left: 45, running: false, endAt: 0, label: 'Fishbowl (45 วิ)', done: false, sound: true };
+let tickId = null, audioCtx = null;
+
+function ensureAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) {}
+}
+function beep(freq, ms, count) {
+  if (!T.sound) return;
+  try {
+    ensureAudio(); if (!audioCtx) return;
+    for (let i = 0; i < count; i++) {
+      const st = audioCtx.currentTime + i * ((ms + 120) / 1000);
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(freq, st);
+      g.gain.setValueAtTime(0.25, st); g.gain.exponentialRampToValueAtTime(0.001, st + ms / 1000);
+      o.connect(g); g.connect(audioCtx.destination); o.start(st); o.stop(st + ms / 1000);
+    }
+  } catch (e) {}
+}
+function setTimer(sec, label) { pauseT(); T.total = sec; T.left = sec; T.label = label; T.done = false; paintTimer(); }
+function startT() {
+  ensureAudio();
+  if (T.left <= 0) { T.left = T.total; T.done = false; }
+  T.running = true; T.done = false; T.endAt = Date.now() + T.left * 1000;
+  clearInterval(tickId); tickId = setInterval(stepT, 200); paintTimer();
+}
+function pauseT() {
+  if (T.running) T.left = Math.max(0, Math.ceil((T.endAt - Date.now()) / 1000));
+  T.running = false; clearInterval(tickId); paintTimer();
+}
+function resetT() { pauseT(); T.left = T.total; T.done = false; paintTimer(); }
+function toggleT() { T.running ? pauseT() : startT(); }
+function adjT(d) {
+  if (T.running) { T.endAt += d * 1000; T.left = Math.max(0, Math.ceil((T.endAt - Date.now()) / 1000)); }
+  else { T.left = Math.max(0, T.left + d); T.done = false; }
+  if (T.left > T.total) T.total = T.left;
+  paintTimer();
+}
+function stepT() {
+  const left = Math.max(0, Math.ceil((T.endAt - Date.now()) / 1000));
+  if (left === T.left) return;
+  T.left = left;
+  if (left <= 3 && left > 0) beep(660, 120, 1);
+  if (left === 0) {
+    T.running = false; T.done = true; clearInterval(tickId);
+    beep(880, 240, 3);
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+    toast('🔔 หมดเวลา! — ' + T.label);
+  }
+  paintTimer();
+}
+function paintTimer() {
+  const f = fmt(T.left), pct = T.total ? (T.left / T.total) * 100 : 0;
+  const st = T.done ? 'over' : (T.running && T.left <= 10 ? 'warn' : (T.running ? 'run' : ''));
+  document.querySelectorAll('[data-clock]').forEach(e => e.textContent = f);
+  document.querySelectorAll('[data-tlabel]').forEach(e => e.textContent = T.label);
+  document.querySelectorAll('[data-tbar]').forEach(e => e.style.width = pct + '%');
+  document.querySelectorAll('[data-tbox]').forEach(e => e.dataset.state = st);
+  document.querySelectorAll('[data-tbtn]').forEach(e => {
+    e.textContent = T.running ? '⏸ พัก' : (T.left > 0 && T.left < T.total ? '▶ เดินต่อ' : '▶ เริ่ม');
+  });
+  const pill = $('#pill');
+  pill.className = 'pill ' + st;
+  pill.textContent = (T.running || T.done || T.left !== T.total) ? '⏱ ' + f : '⏱ จับเวลา';
+  const sb = $('#soundBtn'); if (sb) sb.textContent = T.sound ? '🔊 เสียงเตือน: เปิด' : '🔇 เสียงเตือน: ปิด';
+}
+
+/* ---------- Wake lock: กันจอมือถือดับระหว่างงาน ---------- */
+let wakeLock = null, wakeOn = false;
+async function toggleWake() {
+  if (!('wakeLock' in navigator)) { toast('เบราว์เซอร์นี้ไม่รองรับ — ตั้งเวลาปิดหน้าจอในมือถือให้นานขึ้นแทนครับ'); return; }
+  wakeOn = !wakeOn;
+  if (wakeOn) {
+    try { wakeLock = await navigator.wakeLock.request('screen'); toast('☀️ เปิดโหมดจอไม่ดับแล้ว'); }
+    catch (e) { wakeOn = false; toast('เปิดโหมดจอไม่ดับไม่สำเร็จ'); }
+  } else { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; toast('ปิดโหมดจอไม่ดับแล้ว'); }
+  $('#wakeBtn').classList.toggle('on', wakeOn);
+}
+document.addEventListener('visibilitychange', async () => {
+  if (wakeOn && document.visibilityState === 'visible') { try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {} }
+});
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+function strip() {
+  const { tot, r } = ranks();
+  return `<div class="strip">${TEAMS.map(t => `
+    <button data-a="tab" data-v="score" style="--tc:${TC[t]}">
+      <div class="nm">${r[t] === 1 && tot[t] > 0 ? '👑 ' : ''}${tn(t)}</div>
+      <div class="n">${tot[t]}</div>
+    </button>`).join('')}</div>`;
+}
+function scriptBox(g) {
+  return `<details class="card script"><summary>🎙️ บทพูดพิธีกร — เกมที่ ${GAMES[g].no}</summary>
+    ${SCRIPTS[g].map(([h, t]) => `<div class="line"><div class="lbl">${h}</div><p>"${esc(t)}"</p></div>`).join('')}
+  </details>`;
+}
+function rulesBox(g) {
+  return `<details class="card more" ${g === 'g1' ? 'open' : ''}><summary>📖 กติกาย่อ</summary>
+    <ol class="rules mt">${RULES[g].map(x => `<li>${esc(x)}</li>`).join('')}</ol></details>`;
+}
+function ghead(g, sub) {
+  const G = GAMES[g];
+  return `<div class="ghead" style="--gc:${G.color}">
+    <div class="lbl" style="color:rgba(255,255,255,.75)">เกมที่ ${G.no}</div>
+    <h2>${G.name} <small>(${G.th})</small></h2>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+}
+function timerMini(sec, label, text) {
+  return `<button class="btn block" data-a="quickTimer" data-v="${sec}|${esc(label)}">⏱ ${text}</button>`;
+}
+
+/* ---------- 1) คิวงาน ---------- */
+function viewRun() {
+  const cur = S.step;
+  return strip() + `
+  <div class="card" style="background:var(--dark);color:#fff;border:0">
+    <div class="lbl" style="color:#FCD34D">ลำดับรันคิว (โควตากิจกรรมหลัก 60 นาที)</div>
+    <div class="h" style="font-size:18px;font-weight:700;margin-top:2px">${cur >= RUN.length ? '🎉 จบงานแล้ว ขอบคุณครับ!' : 'ตอนนี้: ' + stepTitle(RUN[cur])}</div>
+    <div class="bowl" style="background:rgba(255,255,255,.15)"><div style="width:${Math.min(100, cur / RUN.length * 100)}%"></div></div>
+  </div>
+  ${RUN.map((s, i) => `
+    <div class="card step ${i < cur ? 'done' : ''} ${i === cur ? 'cur' : ''}">
+      <button class="num" data-a="stepGo" data-v="${i}" aria-label="ตั้งเป็นขั้นปัจจุบัน">${i < cur ? '✓' : i + 1}</button>
+      <div class="when">${s.when} • ${s.dur}</div>
+      <h3>${stepTitle(s)}</h3>
+      <p class="muted">${esc(s.desc)}</p>
+      ${i === cur ? `<div class="row mt">
+        ${s.game ? `<button class="btn gold" data-a="openGame" data-v="${s.game}">🎲 เปิดเครื่องมือเกม</button>` : `<button class="btn gold" data-a="openBig" data-v="score">⛶ ประกาศผลเต็มจอ</button>`}
+        <button class="btn ok" data-a="stepDone">✓ เสร็จ → ถัดไป</button></div>` : ''}
+    </div>`).join('')}
+  ${cur >= RUN.length ? `<button class="btn block" data-a="stepGo" data-v="0">↺ กลับไปขั้นแรก</button>` : ''}`;
+}
+function stepTitle(s) { return s.game ? `เกมที่ ${GAMES[s.game].no}: ${GAMES[s.game].name} (${GAMES[s.game].th})` : s.title; }
+
+/* ---------- 2) เครื่องมือเกม ---------- */
+function viewGame() {
+  const g = S.gameTab;
+  const tabs = `<div class="chips" style="margin-bottom:12px">${GAME_ORDER.map(k =>
+    `<button class="chip ${k === g ? 'on' : ''}" data-a="gameTab" data-v="${k}">${GAMES[k].no}. ${GAMES[k].name}</button>`).join('')}</div>`;
+  const body = { g1: viewWho, g3: viewJustOne, g4: viewIto, g2: viewFish }[g]();
+  return tabs + strip() + body;
+}
+
+function viewWho() {
+  const W = S.whoami;
+  return ghead('g1', 'เล่นเดี่ยวพร้อมกัน 27 คน • 15–20 นาที (ช่วงทานอาหาร)') + rulesBox('g1') + `
+  <div class="card">
+    <h3>🏅 บันทึกผู้ชนะ (3–5 คนแรกที่ทายถูก)</h3>
+    <input id="wName" class="txt" placeholder="ชื่อผู้ชนะ (ไม่ใส่ก็ได้)" maxlength="40" />
+    <div class="row mt">
+      <span class="lbl">ทีม:</span>
+      ${TEAMS.map(t => `<button class="chip ${ui.pendingTeam === t ? 'on' : ''}" data-a="wTeam" data-v="${t}" style="${ui.pendingTeam === t ? `background:${TC[t]};border-color:${TC[t]}` : ''}">${tn(t)}</button>`).join('')}
+    </div>
+    <button class="btn gold block mt" data-a="wAdd">+ เพิ่มผู้ชนะคนที่ ${W.winners.length + 1}</button>
+    <div class="mt">${W.winners.length ? W.winners.map((w, i) => `
+      <div class="winner">
+        <span class="o">${MEDAL[i + 1] || (i + 1) + '.'}</span>
+        <span class="tdot" style="--tc:${TC[w.team]}"></span>
+        <span class="nm">${esc(w.name)} <span class="muted">— ${tn(w.team)}</span></span>
+        <button class="btn sm bad" data-a="wDel" data-v="${i}">ลบ</button>
+      </div>`).join('') : '<p class="muted">ยังไม่มีผู้ชนะ</p>'}</div>
+    <label class="switch mt"><input type="checkbox" data-a="wBonus" ${W.bonus ? 'checked' : ''}/> ให้โบนัส +1 คะแนนเข้าทีมของผู้ชนะแต่ละคน</label>
+  </div>
+  <div class="card">${timerMini(900, 'Who Am I? (15 นาที)', 'ตั้งเวลา 15 นาที')}</div>
+  ${scriptBox('g1')}
+  <button class="btn block bad" data-a="resetGame" data-v="g1">ล้างข้อมูลเกมนี้</button>`;
+}
+
+function jRoundName(r) { return r === 6 ? 'ไทเบรก' : 'รอบ ' + r; }
+function viewJustOne() {
+  const J = S.justone, r = J.round, res = J.results[r] || nul();
+  const word = JUST_ONE_WORDS[J.deck[J.pos]];
+  const played = [1, 2, 3, 4, 5, 6].filter(k => J.results[k] && TEAMS.some(t => J.results[k][t] !== null));
+  return ghead('g3', '3 ทีมพร้อมกัน • 5 รอบ • 15–20 นาที') + `
+  <div class="chips" style="margin-bottom:12px">${[1, 2, 3, 4, 5, 6].map(k =>
+    `<button class="chip ${k === r ? 'on' : ''}" data-a="jRound" data-v="${k}">${jRoundName(k)}</button>`).join('')}</div>
+  <div class="wordcard">
+    <div class="lbl">คำปริศนา ${jRoundName(r)} • ใบที่ ${J.pos + 1}/${JUST_ONE_WORDS.length}</div>
+    <div class="w ${J.show ? '' : 'hide'}">${J.show ? esc(word) : '• • • • •'}</div>
+    <div class="row">
+      <button class="btn" data-a="jShow">${J.show ? '🙈 ซ่อนคำ' : '👁 แสดงคำ'}</button>
+      <button class="btn gold" data-a="openBig" data-v="word">⛶ ชูเต็มจอ</button>
+      <button class="btn" data-a="jNext">คำใหม่ ›</button>
+    </div>
+    <p style="font-size:12px;color:#94A3B8;margin-top:8px">ให้คนทายหันหลังก่อน แล้วค่อยกดแสดงคำ / ชูเต็มจอ</p>
+  </div>
+  <div class="card mt">${timerMini(60, 'Just One — เขียนคำใบ้ (1 นาที)', 'จับเวลาเขียนคำใบ้ 1 นาที')}</div>
+  <div class="card">
+    <h3>✅ ผลการทาย ${jRoundName(r)}</h3>
+    ${TEAMS.map(t => `
+      <div class="trow">
+        <div class="tn"><span class="tdot" style="--tc:${TC[t]}"></span>${tn(t)}</div>
+        <button class="mark ok ${res[t] === 1 ? 'on' : ''}" data-a="jMark" data-v="${t}|1">✓ ถูก</button>
+        <button class="mark no ${res[t] === 0 ? 'on' : ''}" data-a="jMark" data-v="${t}|0">✗ ผิด</button>
+      </div>`).join('')}
+    <button class="btn pri block mt" data-a="jNextRound" ${r >= 6 ? 'disabled' : ''}>${r >= 5 ? 'ไปรอบไทเบรก ›' : 'ไปรอบถัดไป + คำใหม่ ›'}</button>
+  </div>
+  <div class="card">
+    <h3>📊 สรุปคะแนน Just One</h3>
+    <table class="t"><tr><th>รอบ</th>${TEAMS.map(t => `<th>${tn(t)}</th>`).join('')}</tr>
+      ${(played.length ? played : [r]).map(k => `<tr class="${k === r ? 'cur' : ''}"><td>${jRoundName(k)}</td>${TEAMS.map(t => {
+        const v = (J.results[k] || {})[t]; return `<td>${v === 1 ? '✓' : v === 0 ? '✗' : '–'}</td>`; }).join('')}</tr>`).join('')}
+      <tr class="tot"><td>รวม</td>${TEAMS.map(t => `<td>${autoScore('g3', t)}</td>`).join('')}</tr>
+    </table>
+    <p class="muted mt">ถูก = +1 / ผิดหรือคำใบ้โดนตัดเกลี้ยง = 0 • คะแนนเท่ากันให้เล่นรอบไทเบรก</p>
+  </div>
+  ${rulesBox('g3')}${scriptBox('g3')}
+  <button class="btn block bad" data-a="resetGame" data-v="g3">ล้างข้อมูลเกมนี้</button>`;
+}
+
+function viewIto() {
+  const I = S.ito, r = I.round, p = ITO_PROMPTS[I.prompt[r]];
+  return ghead('g4', '3 ทีมพร้อมกัน แยก 3 มุมห้อง • 3 รอบ • 20–25 นาที') + `
+  <div class="chips" style="margin-bottom:12px">${[1, 2, 3].map(k =>
+    `<button class="chip ${k === r ? 'on' : ''}" data-a="iRound" data-v="${k}">รอบ ${k} • ${LEVEL[k]}${k === 3 ? '<span class="x2">×2</span>' : ''}</button>`).join('')}</div>
+  <div class="wordcard">
+    <div class="lbl">โจทย์รอบที่ ${r} <span class="tag" style="background:rgba(255,255,255,.12);color:#fff">${LEVEL[p.lv]}</span></div>
+    <div class="w" style="font-size:clamp(26px,8vw,40px)">${esc(p.t)}</div>
+    <div class="scale"><div><b>1</b>${esc(p.lo)}</div><div><b>100</b>${esc(p.hi)}</div></div>
+    <div class="row mt">
+      <button class="btn gold" data-a="openBig" data-v="prompt">⛶ ขึ้นจอใหญ่</button>
+      <button class="btn" data-a="iRandom">🎲 สุ่มโจทย์</button>
+    </div>
+    <select class="txt mt" data-a="iPrompt" aria-label="เลือกโจทย์">
+      ${ITO_PROMPTS.map((q, i) => `<option value="${i}" ${i === I.prompt[r] ? 'selected' : ''}>${i + 1}. [${LEVEL[q.lv]}] ${esc(q.t)}</option>`).join('')}
+    </select>
+  </div>
+  <div class="card mt">${timerMini(180, 'Ito — คุย & เรียงแถว (3 นาที)', 'จับเวลาคุย & เรียงแถว 3 นาที')}</div>
+  <div class="card">
+    <h3>🔢 นับแต้มรอบที่ ${r} ${r === 3 ? '<span class="tag" style="background:var(--goldsoft);color:#92400E">คะแนน ×2</span>' : ''}</h3>
+    <p class="muted">เปิดเลขจากซ้ายไปขวา นับ "รอยต่อที่รอด" (คนถัดไปมากกว่าคนข้างหน้า) — เต็ม 8 • ครบ 8/8 ได้โบนัส +2</p>
+    ${TEAMS.map(t => { const j = I.joints[r][t]; return `
+      <div class="trow" style="display:block">
+        <div class="row" style="justify-content:space-between">
+          <div class="tn"><span class="tdot" style="--tc:${TC[t]}"></span>${tn(t)}</div>
+          <span class="pts" style="color:${TC[t]}">${j == null ? 'ยังไม่นับ' : `= ${itoPts(j, r)} แต้ม${j === 8 ? ' 🎯' : ''}`}</span>
+        </div>
+        <div class="joints" style="--tc:${TC[t]}">${range(9).map(k => `<button class="${j === k ? 'on' : ''}" data-a="iJ" data-v="${t}|${k}">${k}</button>`).join('')}</div>
+      </div>`; }).join('')}
+  </div>
+  <div class="card">
+    <h3>📊 สรุปคะแนน Ito</h3>
+    <table class="t"><tr><th>รอบ</th>${TEAMS.map(t => `<th>${tn(t)}</th>`).join('')}</tr>
+      ${[1, 2, 3].map(k => `<tr class="${k === r ? 'cur' : ''}"><td>รอบ ${k}${k === 3 ? ' (×2)' : ''}</td>${TEAMS.map(t => {
+        const j = I.joints[k][t]; return `<td>${j == null ? '–' : itoPts(j, k)}</td>`; }).join('')}</tr>`).join('')}
+      <tr class="tot"><td>รวม</td>${TEAMS.map(t => `<td>${autoScore('g4', t)}</td>`).join('')}</tr>
+    </table>
+  </div>
+  <details class="card more"><summary>🎴 ลืมเตรียมซองเลข? สุ่มเลขแจกให้</summary>
+    <p class="muted mt">สุ่มเลข 1–100 ไม่ซ้ำกัน 27 ตัว แบ่งทีมละ 9 ตัว ให้หัวหน้าทีมเขียนลงกระดาษแจก</p>
+    <button class="btn block mt" data-a="iDeal">🎲 สุ่มเลขชุดใหม่</button>
+    ${ui.deal ? TEAMS.map(t => `<div class="mt"><div class="tn h" style="font-weight:600;display:flex;gap:6px;align-items:center"><span class="tdot" style="--tc:${TC[t]}"></span>${tn(t)}</div>
+      <div class="dealt">${ui.deal[t].map(n => `<span>${n}</span>`).join('')}</div></div>`).join('') : ''}
+  </details>
+  ${rulesBox('g4')}${scriptBox('g4')}
+  <button class="btn block bad" data-a="resetGame" data-v="g4">ล้างข้อมูลเกมนี้</button>`;
+}
+
+function viewFish() {
+  const F = S.fish, R = FISH_ROUNDS[F.round], t = TEAMS[F.turn % 3], nextT = TEAMS[(F.turn + 1) % 3];
+  const started = [1, 2, 3].some(k => TEAMS.some(x => F.scores[k][x] > 0)) || F.turn > 0;
+  let turnBlock;
+  if (F.done) {
+    turnBlock = `<div class="card" style="text-align:center;border:2px solid var(--gold2)">
+      <div style="font-size:40px">🎉</div><h3 style="justify-content:center;font-size:18px">จบเกม Fishbowl ครบ 3 ยกแล้ว!</h3>
+      <div class="row mt"><button class="btn" data-a="fishUndo">−1 แก้คะแนนใบสุดท้าย</button><button class="btn gold" data-a="tab" data-v="score">🏆 ดูคะแนนรวม</button></div></div>`;
+  } else if (F.roundOver) {
+    turnBlock = `<div class="card" style="text-align:center;border:2px solid var(--gold2)">
+      <div style="font-size:36px">🫙</div><h3 style="justify-content:center;font-size:18px">กระดาษหมดชาม! จบยกที่ ${F.round}</h3>
+      <p class="muted">ยกนี้: ${TEAMS.map(x => `${tn(x)} ${F.scores[F.round][x]}`).join(' • ')}</p>
+      <p class="muted mt">เทกระดาษทั้งหมดกลับลงชาม แล้วให้ <b>${tn(nextT)}</b> เปิดยกใหม่</p>
+      <div class="row mt"><button class="btn" data-a="fishUndo">−1 แก้</button><button class="btn gold" data-a="fishNextRound">เริ่มยกที่ ${F.round + 1}: ${FISH_ROUNDS[F.round + 1].name} ›</button></div></div>`;
+  } else {
+    turnBlock = `<div class="turn" style="--tc:${TC[t]}">
+      <div class="lbl" style="color:rgba(255,255,255,.8)">ตอนนี้เป็นตาของ</div>
+      <div class="who">${tn(t)} — คนใบ้คนที่ ${F.player[t]}</div>
+      <div data-tbox><div class="clock" data-clock>${fmt(T.left)}</div>
+        <div class="tbar" style="margin-bottom:12px"><div data-tbar></div></div></div>
+      <button class="btn big" data-a="fishCorrect">✓ ทายถูก +1</button>
+      <div class="row mt">
+        <button class="btn ghost" data-a="fishTimer" data-tbtn>▶ เริ่ม</button>
+        <button class="btn ghost" data-a="fishSkip" ${F.skip ? 'disabled' : ''}>${F.skip ? 'ข้ามไปแล้ว' : '↷ ข้าม (1 ครั้ง)'}</button>
+        <button class="btn ghost" data-a="fishUndo">−1 แก้</button>
+      </div>
+      <button class="btn block mt" data-a="fishNextTurn" style="background:var(--dark);color:#fff;border-color:var(--dark)">จบตา → ${tn(nextT)} ›</button>
+    </div>`;
+  }
+  return ghead('g2', `3 ทีม ผลัดกันตาละ 45 วิ • ${F.mode} คำ (${F.mode === 27 ? '25' : '35'} นาที)`) + `
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <span class="lbl">โหมดจำนวนคำ</span>
+      <div class="chips">${[27, 54].map(m => `<button class="chip ${F.mode === m ? 'on' : ''}" data-a="fishMode" data-v="${m}" ${started && F.mode !== m ? 'disabled style="opacity:.4"' : ''}>${m} คำ</button>`).join('')}</div>
+    </div>
+    <div class="row mt" style="justify-content:space-between"><span class="lbl">กระดาษเหลือในชาม</span><b class="h">${F.remaining} / ${F.mode} ใบ</b></div>
+    <div class="bowl"><div style="width:${F.remaining / F.mode * 100}%"></div></div>
+  </div>
+  <div class="roundbanner" style="--rc:${R.color}">
+    <div class="lbl" style="color:rgba(255,255,255,.8)">ยกที่ ${F.round} / 3</div>
+    <b>${R.name}</b><div style="font-size:14px;margin-top:2px">${R.rule}</div>
+  </div>
+  ${turnBlock}
+  <div class="card mt">
+    <h3>📊 คะแนน Fishbowl</h3>
+    <table class="t"><tr><th>ยก</th>${TEAMS.map(x => `<th>${tn(x)}</th>`).join('')}</tr>
+      ${[1, 2, 3].map(k => `<tr class="${k === F.round ? 'cur' : ''}"><td>${k}. ${FISH_ROUNDS[k].name}</td>${TEAMS.map(x => `<td>${k > F.round ? '–' : F.scores[k][x]}</td>`).join('')}</tr>`).join('')}
+      <tr class="tot"><td>รวม 3 ยก</td>${TEAMS.map(x => `<td>${autoScore('g2', x)}</td>`).join('')}</tr>
+    </table>
+    <p class="muted mt">กระดาษหมดชามกลางตา → ตัดจบยกทันที ทีมถัดไปเปิดยกใหม่ (แบบที่ 2 ตามแผน)</p>
+  </div>
+  ${scriptBox('g2')}
+  <button class="btn block bad" data-a="resetGame" data-v="g2">ล้างข้อมูลเกมนี้ (เริ่มใหม่)</button>`;
+}
+
+/* ---------- 3) คะแนน ---------- */
+function viewScore() {
+  const { tot, r } = ranks();
+  const anyScore = TEAMS.some(t => tot[t] !== 0);
+  return `
+  <div class="team3">${TEAMS.map(t => `
+    <div class="tcard" style="--tc:${TC[t]}">
+      <div class="medal">${anyScore ? MEDAL[r[t]] : ''}</div>
+      <input value="${tn(t)}" data-team="${t}" aria-label="ชื่อทีม ${t}" maxlength="20" />
+      <div class="n">${tot[t]}</div>
+      <div class="muted" style="font-size:11px">คะแนนรวม</div>
+    </div>`).join('')}</div>
+  <button class="btn gold block" data-a="openBig" data-v="score" style="margin-bottom:12px">⛶ ประกาศผลขึ้นจอใหญ่</button>
+  <div class="card">
+    <h3>📋 คะแนนแยกตามเกม</h3>
+    <table class="t">
+      <tr><th>เกม</th>${TEAMS.map(t => `<th>${tn(t)}</th>`).join('')}</tr>
+      ${GAME_ORDER.map(g => `<tr><td><b class="h" style="font-size:13px">${GAMES[g].no}. ${GAMES[g].name}</b></td>${TEAMS.map(t => `
+        <td><span class="adj"><button data-a="adj" data-v="${g}|${t}|-1" aria-label="ลบ 1">−</button><span class="v">${gameScore(g, t)}</span><button data-a="adj" data-v="${g}|${t}|1" aria-label="บวก 1">+</button></span>
+        ${S.manual[g][t] ? `<span class="manual">ปรับมือ ${S.manual[g][t] > 0 ? '+' : ''}${S.manual[g][t]}</span>` : ''}</td>`).join('')}</tr>`).join('')}
+      <tr class="tot"><td>รวมทั้งหมด</td>${TEAMS.map(t => `<td>${tot[t]}</td>`).join('')}</tr>
+    </table>
+    <p class="muted mt">คะแนนจากหน้าเกมจะรวมเข้ามาเอง ปุ่ม − / + ใช้แก้คะแนนด้วยมือ (เช่น โบนัสพิเศษ หรือหักฟาวล์) • แตะชื่อทีมด้านบนเพื่อเปลี่ยนชื่อ</p>
+  </div>
+  <div class="card">
+    <h3>💾 ข้อมูล</h3>
+    <p class="muted">คะแนนบันทึกอัตโนมัติในเบราว์เซอร์ของเครื่องนี้ ปิดแล้วเปิดใหม่ก็ยังอยู่ (ไม่ได้ส่งขึ้นอินเทอร์เน็ต)</p>
+    <button class="btn bad block mt" data-a="resetAll">🗑 ล้างคะแนนทั้งหมด เริ่มงานใหม่</button>
+  </div>`;
+}
+
+/* ---------- 4) จับเวลา ---------- */
+function viewTimer() {
+  const presets = [[45, 'Fishbowl (45 วิ)', '45 วิ', 'Fishbowl'], [60, 'Just One (1 นาที)', '1 นาที', 'Just One'], [180, 'Ito DIY (3 นาที)', '3 นาที', 'Ito DIY'],
+    [300, '5 นาที', '5 นาที', 'ทั่วไป'], [600, '10 นาที', '10 นาที', 'ทั่วไป'], [900, 'Who Am I? (15 นาที)', '15 นาที', 'Who Am I?']];
+  return `
+  <div class="tbox" data-tbox>
+    <div class="lbl" data-tlabel>${esc(T.label)}</div>
+    <div class="clock" data-clock>${fmt(T.left)}</div>
+    <div class="tbar"><div data-tbar></div></div>
+  </div>
+  <div class="row mt">
+    <button class="btn ok big" style="flex:2;font-size:20px" data-a="tToggle" data-tbtn>▶ เริ่ม</button>
+    <button class="btn big" style="flex:1;font-size:18px" data-a="tReset">↺ รีเซ็ต</button>
+  </div>
+  <div class="row mt">
+    <button class="btn" data-a="tAdj" data-v="-10">−10 วิ</button>
+    <button class="btn" data-a="tAdj" data-v="10">+10 วิ</button>
+    <button class="btn" data-a="tAdj" data-v="60">+1 นาที</button>
+  </div>
+  <div class="card mt">
+    <h3>⚡ เลือกเวลาด่วน</h3>
+    <div class="grid3">${presets.map(([s, l, a, b]) => `<button class="btn" style="flex-direction:column;gap:0" data-a="quickTimer" data-v="${s}|${esc(l)}">${a}<span style="font-size:11px;font-weight:400;color:var(--muted)">${b}</span></button>`).join('')}</div>
+  </div>
+  <div class="row">
+    <button class="btn" id="soundBtn" data-a="tSound">🔊 เสียงเตือน: เปิด</button>
+    <button class="btn" data-a="openBig" data-v="timer">⛶ นาฬิกาเต็มจอ</button>
+  </div>
+  <p class="muted mt">ถอยหลัง 3 วิสุดท้ายมีเสียงติ๊ก และดังเตือน + สั่นเมื่อหมดเวลา (บน iPhone ต้องปิดโหมดเงียบถึงจะได้ยินเสียง)</p>`;
+}
+
+/* ---------- Big screen ---------- */
+function renderBig() {
+  const o = $('#big');
+  if (!ui.big) { o.hidden = true; return; }
+  o.hidden = false;
+  let h = '';
+  if (ui.big === 'word') {
+    const J = S.justone;
+    h = `<div class="lbl">JUST ONE • ${jRoundName(J.round)} — คำปริศนา</div>
+      <div class="bigword">${esc(JUST_ONE_WORDS[J.deck[J.pos]])}</div>
+      <div class="lbl" style="color:#CBD5E1">เขียนคำใบ้คนละ 1 คำ • ห้ามปรึกษา • ห้ามใช้รากศัพท์เดียวกัน</div>`;
+  } else if (ui.big === 'prompt') {
+    const r = S.ito.round, p = ITO_PROMPTS[S.ito.prompt[r]];
+    h = `<div class="lbl">ITO • รอบที่ ${r}${r === 3 ? ' (คะแนน ×2)' : ''}</div>
+      <div class="bigprompt">${esc(p.t)}</div>
+      <div class="scale"><div><b>1</b>${esc(p.lo)}</div><div><b>100</b>${esc(p.hi)}</div></div>`;
+  } else if (ui.big === 'score') {
+    const { tot, r } = ranks(), any = TEAMS.some(t => tot[t] !== 0);
+    h = `<div class="lbl">🏆 คะแนนรวม • NEW YEAR PARTY</div>
+      <div class="bigteams">${TEAMS.map(t => `<div class="${any && r[t] === 1 ? 'lead' : ''}" style="--tc:${TC[t]}">
+        <div class="medal">${any ? MEDAL[r[t]] : ''}</div><div class="nm">${tn(t)}</div><div class="n">${tot[t]}</div></div>`).join('')}</div>`;
+  } else if (ui.big === 'timer') {
+    h = `<div class="lbl" data-tlabel>${esc(T.label)}</div>
+      <div class="bigword" data-clock style="font-variant-numeric:tabular-nums">${fmt(T.left)}</div>
+      <div class="row" style="width:min(100%,520px)"><button class="btn gold big" data-a="tToggle" data-tbtn>▶ เริ่ม</button><button class="btn big" data-a="tReset" style="flex:0 0 auto;width:auto">↺</button></div>`;
+  }
+  o.querySelector('.bigbody').innerHTML = h;
+  o.querySelector('.bigtop .bigclock').style.visibility = ui.big === 'timer' ? 'hidden' : 'visible';
+}
+
+/* =====================================================================
+   RENDER + ACTIONS
+   ===================================================================== */
+function render() {
+  const v = { run: viewRun, game: viewGame, score: viewScore, timer: viewTimer }[S.tab] || viewRun;
+  $('#view').innerHTML = v();
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.v === S.tab));
+  renderBig();
+  paintTimer();
+}
+function commit() { save(); render(); }
+function fishLabel() { const F = S.fish, t = TEAMS[F.turn % 3]; return `Fishbowl ยก ${F.round} • ${S.teamNames[t]} คนที่ ${F.player[t]}`; }
+
+const A = {
+  tab(v) { S.tab = v; commit(); window.scrollTo(0, 0); },
+  gameTab(v) { S.gameTab = v; commit(); },
+  openGame(v) { S.tab = 'game'; S.gameTab = v; commit(); window.scrollTo(0, 0); },
+  stepGo(v) { S.step = +v; commit(); },
+  stepDone() { S.step = Math.min(RUN.length, S.step + 1); commit(); },
+  openBig(v) {
+    if (v === 'word') { S.justone.show = true; save(); }
+    ui.big = v; render();
+    const el = document.documentElement;
+    if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().catch(() => {});
+  },
+  closeBig() { ui.big = null; if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); render(); },
+  quickTimer(v) { const [s, l] = v.split('|'); setTimer(+s, l); startT(); toast('⏱ เริ่มจับเวลา ' + l); },
+  tToggle() { toggleT(); },
+  tReset() { resetT(); },
+  tAdj(v) { adjT(+v); },
+  tSound() { T.sound = !T.sound; if (T.sound) beep(660, 120, 1); paintTimer(); },
+  wake() { toggleWake(); },
+
+  // Who Am I
+  wTeam(v) { ui.pendingTeam = v; const n = $('#wName'); const keep = n ? n.value : ''; render(); const n2 = $('#wName'); if (n2) n2.value = keep; },
+  wAdd() {
+    const n = $('#wName'), W = S.whoami;
+    const name = (n && n.value.trim()) || `ผู้ชนะคนที่ ${W.winners.length + 1}`;
+    W.winners.push({ name, team: ui.pendingTeam });
+    toast(`${MEDAL[W.winners.length] || '🏅'} ${name} — ${S.teamNames[ui.pendingTeam]}${W.bonus ? ' (+1)' : ''}`);
+    commit();
+  },
+  wDel(v) { S.whoami.winners.splice(+v, 1); commit(); },
+  wBonus(v, el) { S.whoami.bonus = el.checked; commit(); },
+
+  // Just One
+  jRound(v) { S.justone.round = +v; S.justone.show = false; commit(); },
+  jShow() { S.justone.show = !S.justone.show; commit(); },
+  jNext() {
+    const J = S.justone; J.pos++;
+    if (J.pos >= J.deck.length) { J.deck = shuffle(range(JUST_ONE_WORDS.length)); J.pos = 0; toast('ใช้คำครบ 24 คำแล้ว — สับไพ่ใหม่'); }
+    J.show = false; commit();
+  },
+  jMark(v) {
+    const [t, val] = v.split('|'); const J = S.justone, r = J.round;
+    J.results[r] = J.results[r] || nul();
+    J.results[r][t] = J.results[r][t] === +val ? null : +val;
+    commit();
+  },
+  jNextRound() { const J = S.justone; if (J.round < 6) J.round++; A.jNext(); },
+
+  // Ito
+  iRound(v) { S.ito.round = +v; commit(); },
+  iPrompt(v, el) { S.ito.prompt[S.ito.round] = +el.value; commit(); },
+  iRandom() {
+    const I = S.ito, r = I.round, used = [1, 2, 3].filter(k => k !== r).map(k => I.prompt[k]);
+    let pool = ITO_PROMPTS.map((p, i) => i).filter(i => ITO_PROMPTS[i].lv === r && !used.includes(i) && i !== I.prompt[r]);
+    if (!pool.length) pool = ITO_PROMPTS.map((p, i) => i).filter(i => !used.includes(i) && i !== I.prompt[r]);
+    I.prompt[r] = pool[Math.floor(Math.random() * pool.length)]; commit();
+  },
+  iJ(v) { const [t, j] = v.split('|'); const row = S.ito.joints[S.ito.round]; row[t] = row[t] === +j ? null : +j; commit(); },
+  iDeal() {
+    const nums = shuffle(range(100).map(i => i + 1)).slice(0, 27);
+    ui.deal = { A: nums.slice(0, 9), B: nums.slice(9, 18), C: nums.slice(18, 27) };
+    render();
+    document.querySelectorAll('details.more').forEach(x => { if (x.textContent.includes('สุ่มเลขแจก')) x.open = true; });
+  },
+
+  // Fishbowl
+  fishMode(v) {
+    const F = S.fish, started = [1, 2, 3].some(k => TEAMS.some(x => F.scores[k][x] > 0)) || F.turn > 0;
+    if (started) { toast('เปลี่ยนโหมดได้ก่อนเริ่มเล่นเท่านั้น'); return; }
+    S.fish = freshFish(+v); commit();
+  },
+  fishTimer() {
+    const lbl = fishLabel();
+    if (T.label !== lbl || T.done || T.total !== 45) { setTimer(45, lbl); startT(); } else toggleT();
+  },
+  fishCorrect() {
+    const F = S.fish; if (F.roundOver || F.done) return;
+    const t = TEAMS[F.turn % 3];
+    F.scores[F.round][t]++; F.remaining--;
+    if (navigator.vibrate) navigator.vibrate(30);
+    if (F.remaining <= 0) {
+      F.remaining = 0; F.roundOver = true; pauseT();
+      if (F.round === 3) F.done = true;
+      beep(988, 160, 2);
+    }
+    commit();
+  },
+  fishUndo() {
+    const F = S.fish, t = TEAMS[F.turn % 3];
+    if (F.scores[F.round][t] > 0 && F.remaining < F.mode) { F.scores[F.round][t]--; F.remaining++; F.roundOver = false; F.done = false; commit(); toast('−1 ' + S.teamNames[t]); }
+    else toast('ไม่มีคะแนนของ ' + S.teamNames[t] + ' ในยกนี้ให้แก้');
+  },
+  fishSkip() { S.fish.skip = true; commit(); toast('↷ ข้ามแล้ว — พับกระดาษคืนชาม หยิบใบใหม่'); },
+  fishNextTurn() {
+    const F = S.fish, t = TEAMS[F.turn % 3];
+    F.player[t] = F.player[t] % 9 + 1; F.turn++; F.skip = false;
+    setTimer(45, fishLabel()); commit();
+    toast('ตาของ ' + S.teamNames[TEAMS[F.turn % 3]] + ' — กด ▶ เริ่ม เมื่อพร้อม');
+  },
+  fishNextRound() {
+    const F = S.fish; if (F.round >= 3) return;
+    const t = TEAMS[F.turn % 3];
+    F.player[t] = F.player[t] % 9 + 1; F.turn++;
+    F.round++; F.remaining = F.mode; F.skip = false; F.roundOver = false;
+    setTimer(45, fishLabel()); commit(); window.scrollTo(0, 0);
+  },
+
+  // Scores
+  adj(v) { const [g, t, d] = v.split('|'); S.manual[g][t] += +d; commit(); },
+  resetGame(g) {
+    if (!confirm(`ล้างข้อมูลเกม ${GAMES[g].name} ทั้งหมด (รวมคะแนนที่ปรับมือ)?`)) return;
+    if (g === 'g1') S.whoami = freshWho();
+    if (g === 'g3') S.justone = freshJustOne();
+    if (g === 'g4') { S.ito = freshIto(); ui.deal = null; }
+    if (g === 'g2') S.fish = freshFish(S.fish.mode);
+    S.manual[g] = z(); commit(); toast('ล้างข้อมูลเกม ' + GAMES[g].name + ' แล้ว');
+  },
+  resetAll() {
+    if (!confirm('ล้างคะแนนและข้อมูลทุกเกม เริ่มงานใหม่ทั้งหมด? (ย้อนกลับไม่ได้)')) return;
+    const names = S.teamNames; S = freshState(); S.teamNames = names; S.tab = 'score'; ui.deal = null; commit(); toast('เริ่มใหม่ทั้งหมดแล้ว');
+  },
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el || el.tagName === 'SELECT' || (el.tagName === 'INPUT')) return;
+  const fn = A[el.dataset.a]; if (fn) fn(el.dataset.v, el);
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.team) { S.teamNames[el.dataset.team] = el.value.trim() || 'ทีม ' + el.dataset.team; commit(); return; }
+  if (el.dataset.a && A[el.dataset.a]) A[el.dataset.a](el.value, el);
+});
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'wName' && e.key === 'Enter') A.wAdd();
+  if (e.key === 'Escape' && ui.big) A.closeBig();
+});
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && ui.big) { ui.big = null; render(); } });
+
+render();
+</script>
+</body>
+</html>
